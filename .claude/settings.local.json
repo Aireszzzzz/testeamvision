@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mv style.css css/style.css)",
+      "Bash(mv main.js js/main.js)",
+      "Bash(mv logo_amvision.jpeg assets/images/logo_amvision.jpeg)"
+    ]
+  }
+}
