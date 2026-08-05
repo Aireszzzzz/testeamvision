@@ -116,6 +116,35 @@ em produção (URLs relativas, fontes, etc.), sirva a pasta:
 python3 -m http.server 8000
 ```
 
+## Deploy na Vercel
+
+O repositório já está configurado para publicar automaticamente na
+Vercel a cada push, via `.github/workflows/deploy-vercel.yml`
+(GitHub Actions) + `vercel.json` (cabeçalhos de segurança e cache).
+Como é site estático, não há build — o próprio Vercel CLI publica os
+arquivos diretamente.
+
+**Passo único de configuração** (feito uma vez pelo dono do repositório):
+
+1. Gere um token em [vercel.com/account/tokens](https://vercel.com/account/tokens)
+2. No GitHub, vá em **Settings → Secrets and variables → Actions →
+   New repository secret**
+3. Nome: `VERCEL_TOKEN` · Valor: o token gerado no passo 1
+4. Pronto. A partir daí:
+   - Todo push para `main` publica em **produção**
+   - Todo Pull Request gera um **deploy de preview** (comentário
+     automático do bot da Vercel com o link)
+   - É possível disparar manualmente pela aba **Actions** do GitHub
+     (workflow "Deploy to Vercel" → Run workflow)
+
+Na primeira execução o Vercel CLI cria o projeto automaticamente — não
+é necessário configurar `VERCEL_ORG_ID` nem `VERCEL_PROJECT_ID` à mão.
+
+Alternativa sem GitHub Actions: importar o repositório diretamente pelo
+[dashboard da Vercel](https://vercel.com/new) (Add New → Project →
+selecionar `aireszzzzz/testeamvision`). Nesse caso a Vercel usa sua
+própria integração nativa com o GitHub, sem depender do workflow acima.
+
 ## Regras de conteúdo seguidas neste projeto
 
 - Nenhuma informação médica, procedimento, convênio, valor, horário ou

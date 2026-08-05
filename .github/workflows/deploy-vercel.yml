@@ -1,0 +1,37 @@
+name: Deploy to Vercel
+
+# Site estático (HTML/CSS/JS puro) — não há build, só publicação.
+#
+# Requer o secret VERCEL_TOKEN no repositório:
+#   Settings → Secrets and variables → Actions → New repository secret
+#   Nome: VERCEL_TOKEN
+#   Valor: gerado em https://vercel.com/account/tokens
+#
+# Na primeira execução, o Vercel CLI cria o projeto automaticamente
+# (modo não interativo, --yes). Não é necessário configurar
+# VERCEL_ORG_ID nem VERCEL_PROJECT_ID à mão.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy preview (pull request)
+        if: github.event_name == 'pull_request'
+        run: npx vercel@latest deploy --token="$VERCEL_TOKEN" --yes
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy to production (main)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: npx vercel@latest deploy --token="$VERCEL_TOKEN" --yes --prod
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
