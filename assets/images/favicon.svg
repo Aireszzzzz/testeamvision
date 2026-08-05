@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HMHL Treinamentos">
+  <rect width="64" height="64" rx="14" fill="#202629"/>
+  <rect x="0" y="29" width="64" height="6" fill="#F2C94C" opacity="0.9"/>
+  <rect x="4" y="31.2" width="8" height="1.6" fill="#202629"/>
+  <rect x="18" y="31.2" width="8" height="1.6" fill="#202629"/>
+  <rect x="32" y="31.2" width="8" height="1.6" fill="#202629"/>
+  <rect x="46" y="31.2" width="8" height="1.6" fill="#202629"/>
+  <text x="32" y="21" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-weight="700" font-size="15" fill="#FFFFFF">H</text>
+</svg>

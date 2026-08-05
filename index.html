@@ -1,684 +1,1225 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <!-- ============================================================
-       A&M VISION — Site institucional premium
-       Stack: HTML5 · Tailwind (Play CDN) · JS puro · GSAP
-       ============================================================ -->
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0A0A0A" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HMHL Treinamentos | Aulas Práticas de Carro e Moto em São Sebastião</title>
+<meta name="description" content="Aulas práticas de carro e moto com a HMHL Treinamentos em São Sebastião. Preparação para prova prática, direção segura e aulas para pessoas habilitadas.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#202629">
+<link rel="canonical" href="./index.html">
+<!-- TODO: substituir por URL absoluta do domínio definitivo quando confirmado -->
 
-  <!-- ===================== SEO BÁSICO ===================== -->
-  <title>A&M Vision — Produção Audiovisual, Drone, Social Media e Sites</title>
-  <meta name="description"
-        content="A&M Vision cria vídeos, sites e estratégias digitais que geram resultados reais. Produção audiovisual, filmagens com drone, gestão de redes sociais e desenvolvimento de sites." />
-  <meta name="keywords"
-        content="produção audiovisual, filmagem com drone, gestão de redes sociais, criação de sites, marketing digital, A&M Vision" />
-  <meta name="author" content="A&M Vision" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://amvision.com.br/" />
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HMHL Treinamentos">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="HMHL Treinamentos | Aulas Práticas de Carro e Moto em São Sebastião">
+<meta property="og:description" content="Aulas práticas de carro e moto com a HMHL Treinamentos em São Sebastião. Preparação para prova prática, direção segura e aulas para pessoas habilitadas.">
+<meta property="og:image" content="assets/images/og-cover.svg">
+<!-- TODO: substituir por imagem JPG/PNG 1200x630 com fotografia real quando disponível -->
+<meta property="og:url" content="./index.html">
 
-  <!-- ===================== OPEN GRAPH ===================== -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="A&M Vision" />
-  <meta property="og:title" content="A&M Vision — A imagem da sua empresa merece ser inesquecível." />
-  <meta property="og:description"
-        content="Criamos vídeos, sites e estratégias digitais que geram resultados reais." />
-  <meta property="og:image" content="assets/images/logo_amvision.jpeg" />
-  <meta property="og:url" content="https://amvision.com.br/" />
-  <meta property="og:locale" content="pt_BR" />
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HMHL Treinamentos | Aulas Práticas de Carro e Moto em São Sebastião">
+<meta name="twitter:description" content="Aulas práticas de carro e moto em São Sebastião. Categorias A e B, preparação para prova prática e aulas para pessoas habilitadas.">
+<meta name="twitter:image" content="assets/images/og-cover.svg">
 
-  <!-- ===================== TWITTER CARD ===================== -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="A&M Vision — A imagem da sua empresa merece ser inesquecível." />
-  <meta name="twitter:description"
-        content="Criamos vídeos, sites e estratégias digitais que geram resultados reais." />
-  <meta name="twitter:image" content="assets/images/logo_amvision.jpeg" />
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="apple-touch-icon" href="assets/images/favicon.svg">
 
-  <!-- ===================== FAVICON ===================== -->
-  <link rel="icon" type="image/jpeg" href="assets/images/logo_amvision.jpeg" />
-  <link rel="apple-touch-icon" href="assets/images/logo_amvision.jpeg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 
-  <!-- ===================== FONTES ===================== -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
-    rel="stylesheet" />
+<link rel="stylesheet" href="css/tailwind.css">
+<link rel="stylesheet" href="css/style.css">
 
-  <!-- ===================== TAILWIND (Play CDN) ===================== -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    // Configuração de tema — tokens da marca A&M Vision
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink:      '#0A0A0A', // fundo base
-            surface:  '#0F0F11', // superfície
-            elevated: '#141417', // card elevado
-            muted:    '#8A8A93', // texto secundário
-            neon: {
-              DEFAULT: '#6366F1', // indigo
-              violet:  '#8B5CF6', // violeta
-              glow:    '#818CF8', // brilho
-              cyan:    '#22D3EE', // realce frio
-            },
-          },
-          fontFamily: {
-            display: ['Sora', 'system-ui', 'sans-serif'],
-            body:    ['Inter', 'system-ui', 'sans-serif'],
-            serif:   ['"Instrument Serif"', 'Georgia', 'serif'],
-          },
-          maxWidth: { content: '1200px' },
-        },
-      },
-    };
-  </script>
-
-  <!-- ===================== ESTILO CUSTOMIZADO ===================== -->
-  <link rel="stylesheet" href="css/style.css" />
+<!-- Dados estruturados — apenas informações confirmadas -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "HMHL Treinamentos",
+  "description": "Treinamento prático de direção para categorias A (moto) e B (carro) em São Sebastião, litoral norte de São Paulo.",
+  "image": "assets/images/og-cover.svg",
+  "telephone": "+5512981906077",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Minas Gerais, 221 — Centro",
+    "addressLocality": "São Sebastião",
+    "addressRegion": "SP",
+    "postalCode": "11600-000",
+    "addressCountry": "BR"
+  },
+  "areaServed": "São Sebastião - SP"
+}
+</script>
 </head>
+<body class="bg-white text-graphite font-sans antialiased">
 
-<body class="bg-ink text-white font-body antialiased selection:bg-neon/30 selection:text-white">
+<a href="#conteudo-principal" class="skip-link font-heading">Pular para o conteúdo principal</a>
 
-  <!-- Grão de filme (assinatura visual) -->
-  <div class="film-grain" aria-hidden="true"></div>
-  <!-- Refletor que segue o cursor -->
-  <div class="spotlight" aria-hidden="true"></div>
+<!-- Toast de feedback (copiar telefone/endereço) -->
+<div id="copyToast" class="copy-toast font-mono" role="status" aria-live="polite"></div>
 
-  <!-- Link de acessibilidade -->
-  <a href="#inicio" class="skip-link">Pular para o conteúdo</a>
+<!-- ==========================================================================
+     Sprite de ícones — SVG minimalista, inspirado em sinalização viária
+     ========================================================================== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"/>
+    </symbol>
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/>
+      <path d="M8.5 8.5c0-.5.5-1 1-1h.7c.3 0 .5.2.6.4l.6 1.6c.1.3 0 .6-.2.8l-.6.6c.4 1 1.3 1.9 2.3 2.3l.6-.6c.2-.2.5-.3.8-.2l1.6.6c.3.1.4.3.4.6v.7c0 .5-.5 1-1 1-3.9 0-7-3.1-7-7z"/>
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.2c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+    </symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+      <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M12 22s7-7.6 7-13a7 7 0 1 0-14 0c0 5.4 7 13 7 13z"/><circle cx="12" cy="9" r="2.4"/>
+    </symbol>
+    <symbol id="icon-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+      <circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="5" r="2.3"/><path d="M8 17.3C10.5 13.5 13.5 10.5 16 6.7" stroke-dasharray="3 3.4"/>
+    </symbol>
+    <symbol id="icon-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.2 13.2 4.7 8.7A2 2 0 0 1 6.6 7.3h10.8a2 2 0 0 1 1.9 1.4l1.5 4.5"/>
+      <rect x="2.6" y="13.2" width="18.8" height="5" rx="1.5"/>
+      <circle cx="7.2" cy="18.4" r="1.4"/><circle cx="16.8" cy="18.4" r="1.4"/>
+    </symbol>
+    <symbol id="icon-moto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="5.5" cy="17.3" r="2.4"/><circle cx="18.2" cy="17.3" r="2.4"/>
+      <path d="M8 17.3h5.2l1.8-4.6h3.2M13.2 12.7l-2-3.2H8"/>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M12 3.2 19 6v6c0 5-3.5 7.9-7 8.8-3.5-.9-7-3.8-7-8.8V6l7-2.8z"/>
+    </symbol>
+    <symbol id="icon-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+      <circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="5 12.5 10 17.5 19 7"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="4" y1="12" x2="19" y2="12"/><polyline points="13.5 6 19.5 12 13.5 18"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.6"/><polyline points="12 7.4 12 12 15.6 14"/>
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M4.5 15.5h-1a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>
+    </symbol>
+    <symbol id="icon-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="5" y1="21" x2="5" y2="4"/><path d="M5 4.5h13.5l-3 4 3 4H5"/>
+    </symbol>
+    <symbol id="icon-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+      <circle cx="12" cy="12" r="8.6"/><polygon points="15.2 8.8 13.1 13.1 8.8 15.2 10.9 10.9"/>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M12 20s-7.2-4.4-9.5-8.9C1.1 7.8 3 4.3 6.6 4.3c2 0 3.5 1.2 4.1 2.5.7-1.3 2.2-2.5 4.2-2.5 3.6 0 5.4 3.5 3.9 6.8C19.2 15.6 12 20 12 20z"/>
+    </symbol>
+    <symbol id="icon-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 4.3c-8 0-14.3 4.8-14.3 12.8 0 1.4 2.8 1.8 4.6 0C13.5 9.9 20 8.6 20 4.3z"/><path d="M6 17.1c2-4 6-6.9 12-8.9"/>
+    </symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="8" r="3"/><path d="M3.2 20c0-3.5 2.6-6 5.8-6s5.8 2.5 5.8 6"/>
+      <circle cx="17.3" cy="9.2" r="2.3"/><path d="M15.4 20c0-2.7 1.7-4.9 3.9-4.9"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+      <polygon points="12 3.2 14.6 9 21 9.6 16.1 13.8 17.6 20.1 12 16.7 6.4 20.1 7.9 13.8 3 9.6 9.4 9"/>
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.3 5.8A2.5 2.5 0 0 1 6.8 3.3H20V18H6.8a2.5 2.5 0 0 0-2.5 2.5v-14.7z"/><path d="M20 18H6.8A2.5 2.5 0 0 0 4.3 20.5"/>
+    </symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.3 21 19.5H3L12 3.3z"/><line x1="12" y1="9.5" x2="12" y2="14.2"/><circle cx="12" cy="16.9" r="0.6" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-signpost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="9" y1="21" x2="9" y2="4"/><path d="M9 5h9l-2.2 3L18 11H9"/>
+    </symbol>
+    <symbol id="icon-park" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9.5 16V8h3a2.5 2.5 0 0 1 0 5h-3"/>
+    </symbol>
+  </defs>
+</svg>
 
-  <!-- ============================================================
-       NAVBAR
-       ============================================================ -->
-  <header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-500">
-    <nav class="mx-auto flex max-w-content items-center justify-between px-6 py-5 lg:px-8"
-         aria-label="Navegação principal">
-
-      <!-- Logo -->
-      <a href="#inicio" class="group flex items-center gap-3" aria-label="A&M Vision — Início">
-        <img src="assets/images/logo_amvision.jpeg" alt="Logo A&M Vision"
-             class="h-9 w-9 rounded-lg object-cover ring-1 ring-white/10 transition group-hover:ring-neon/40" />
-        <span class="font-display text-lg font-600 tracking-tight">
-          A&amp;M <span class="text-muted font-400">Vision</span>
-        </span>
-      </a>
-
-      <!-- Links desktop -->
-      <ul class="hidden items-center gap-8 lg:flex">
-        <li><a href="#sobre" class="nav-link">Sobre</a></li>
-        <li><a href="#servicos" class="nav-link">Serviços</a></li>
-        <li><a href="#diferenciais" class="nav-link">Diferenciais</a></li>
-        <li><a href="#portfolio" class="nav-link">Portfólio</a></li>
-        <li><a href="#processo" class="nav-link">Processo</a></li>
-        <li><a href="#depoimentos" class="nav-link">Depoimentos</a></li>
-      </ul>
-
-      <!-- CTA + botão mobile -->
-      <div class="flex items-center gap-3">
-        <a href="#contato" data-whatsapp
-           class="btn-primary hidden sm:inline-flex">
-          <span>Orçamento</span>
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-
-        <button id="menuToggle" class="menu-toggle lg:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Menu mobile (overlay glass) -->
-  <div id="mobileMenu" class="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
-    <ul class="flex flex-col gap-2">
-      <li><a href="#sobre" class="mobile-link">Sobre</a></li>
-      <li><a href="#servicos" class="mobile-link">Serviços</a></li>
-      <li><a href="#diferenciais" class="mobile-link">Diferenciais</a></li>
-      <li><a href="#portfolio" class="mobile-link">Portfólio</a></li>
-      <li><a href="#processo" class="mobile-link">Processo</a></li>
-      <li><a href="#depoimentos" class="mobile-link">Depoimentos</a></li>
-    </ul>
-    <a href="#contato" data-whatsapp class="btn-primary mt-8 w-full justify-center">
-      Falar no WhatsApp
+<!-- ==========================================================================
+     Cabeçalho / Menu de rota
+     ========================================================================== -->
+<header id="siteHeader" class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-graylight transition-shadow">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    <a href="#inicio" class="flex items-center gap-2 shrink-0" aria-label="HMHL Treinamentos — página inicial">
+      <span class="flex items-center justify-center w-11 h-11 rounded-xl bg-graphite text-white font-heading font-bold text-lg border-2 border-hmyellow">H</span>
+      <span class="font-heading font-bold text-lg leading-tight text-graphite">HMHL<br class="hidden sm:block"><span class="text-sm font-medium text-asphalt"> Treinamentos</span></span>
     </a>
-  </div>
 
-  <main>
-    <!-- ============================================================
-         HERO
-         ============================================================ -->
-    <section id="inicio" class="hero relative flex min-h-[100svh] items-center overflow-hidden">
-      <!-- Fundo ambiente animado (canvas) + fallback em gradiente -->
-      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-6 font-medium text-sm">
+      <a href="#inicio" class="nav-link is-active">Início</a>
+      <a href="#categoria-a" class="nav-link">Categoria A</a>
+      <a href="#categoria-b" class="nav-link">Categoria B</a>
+      <a href="#prova-pratica" class="nav-link">Prova prática</a>
+      <a href="#habilitados" class="nav-link">Habilitados</a>
+      <a href="#metodos" class="nav-link">Métodos</a>
+      <a href="#instrutores" class="nav-link">Instrutores</a>
+      <a href="#localizacao" class="nav-link">Localização</a>
+      <a href="#contato" class="nav-link">Agendar</a>
+    </nav>
 
-      <!--
-        VÍDEO OPCIONAL: para usar um vídeo em tela cheia, coloque
-        assets/videos/hero.mp4 e descomente o bloco abaixo. O fundo
-        animado continua como fallback caso o vídeo não carregue.
-
-        <video class="hero-video" autoplay muted loop playsinline
-               poster="assets/images/logo_amvision.jpeg">
-          <source src="assets/videos/hero.mp4" type="video/mp4" />
-        </video>
-      -->
-
-      <div class="hero-overlay" aria-hidden="true"></div>
-
-      <!-- Cantoneiras de visor de câmera (assinatura) -->
-      <span class="viewfinder vf-tl" aria-hidden="true"></span>
-      <span class="viewfinder vf-tr" aria-hidden="true"></span>
-      <span class="viewfinder vf-bl" aria-hidden="true"></span>
-      <span class="viewfinder vf-br" aria-hidden="true"></span>
-
-      <div class="relative z-10 mx-auto w-full max-w-content px-6 lg:px-8">
-        <div class="max-w-4xl">
-          <p class="hero-eyebrow" data-anim="hero">
-            <span class="rec-dot"></span>
-            Produção Audiovisual · Marketing · Web
-            <span class="timecode" data-timecode>00:00:00</span>
-          </p>
-
-          <h1 class="hero-title font-display" data-anim="hero">
-            <span class="block">A imagem da sua empresa</span>
-            <span class="block">merece ser
-              <span class="serif-accent">inesquecível.</span>
-            </span>
-          </h1>
-
-          <p class="hero-sub" data-anim="hero">
-            Criamos vídeos, sites e estratégias digitais que geram
-            <span class="text-white">resultados reais</span> para empresas, eventos e marcas.
-          </p>
-
-          <div class="hero-actions" data-anim="hero">
-            <a href="#contato" data-whatsapp class="btn-primary btn-lg magnetic">
-              <span>Solicitar orçamento</span>
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a href="#portfolio" class="btn-ghost btn-lg">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-              <span>Ver projetos</span>
-            </a>
-          </div>
-
-          <!-- Prova social rápida -->
-          <div class="hero-stats" data-anim="hero">
-            <div><strong class="counter" data-target="500" data-suffix="+">0</strong><span>projetos entregues</span></div>
-            <div class="stat-divider" aria-hidden="true"></div>
-            <div><strong class="counter" data-target="8" data-suffix=" anos">0</strong><span>de estrada</span></div>
-            <div class="stat-divider" aria-hidden="true"></div>
-            <div><strong>4</strong><span>frentes criativas</span></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Indicador de scroll -->
-      <a href="#sobre" class="scroll-cue" aria-label="Rolar para baixo">
-        <span class="scroll-cue-track"><span class="scroll-cue-dot"></span></span>
+    <div class="hidden lg:flex items-center gap-2">
+      <a href="#" data-wa="main" data-wa-msg="Olá! Gostaria de receber informações sobre as aulas práticas da HMHL Treinamentos e consultar os horários disponíveis." class="btn btn-whatsapp !min-h-0 !py-2.5 !px-4 text-sm">
+        <svg class="w-4 h-4" aria-hidden="true"><use href="#icon-whatsapp"/></svg> WhatsApp
       </a>
-    </section>
+      <a href="tel:+5512981906077" class="btn btn-secondary !min-h-0 !py-2.5 !px-4 text-sm">
+        <svg class="w-4 h-4" aria-hidden="true"><use href="#icon-phone"/></svg> Ligar
+      </a>
+    </div>
 
-    <!-- ============================================================
-         SOBRE
-         ============================================================ -->
-    <section id="sobre" class="section">
-      <div class="mx-auto max-w-content px-6 lg:px-8">
-        <div class="grid gap-16 lg:grid-cols-12">
-          <!-- Texto -->
-          <div class="lg:col-span-7">
-            <p class="eyebrow" data-reveal>Quem somos</p>
-            <h2 class="section-title" data-reveal>
-              Marcas que as pessoas <span class="serif-accent">lembram.</span>
-            </h2>
-            <p class="section-lead" data-reveal>
-              A A&amp;M Vision é uma produtora e agência criativa que fortalece marcas com
-              imagem de alto padrão. Unimos <strong class="text-white">produção audiovisual</strong>,
-              <strong class="text-white">marketing digital</strong>,
-              <strong class="text-white">desenvolvimento de sites</strong> e
-              <strong class="text-white">conteúdo para redes sociais</strong> em uma única
-              operação — do roteiro ao resultado.
-            </p>
-            <p class="mt-5 text-muted" data-reveal>
-              Trabalhamos lado a lado com empresas, eventos e marcas que querem se comunicar
-              com clareza, personalidade e consistência. Cada projeto começa com estratégia e
-              termina com uma entrega que o seu público não esquece.
-            </p>
+    <button id="menuToggle" type="button" class="lg:hidden flex items-center justify-center w-11 h-11 rounded-lg border border-graylight text-graphite" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu de navegação">
+      <svg class="w-6 h-6" aria-hidden="true"><use href="#icon-menu"/></svg>
+    </button>
+  </div>
+</header>
 
-            <!-- Missão · Visão · Valores -->
-            <div class="mt-12 grid gap-4 sm:grid-cols-3" data-reveal>
-              <article class="glass-card p-6">
-                <h3 class="mvv-title">Missão</h3>
-                <p class="mvv-text">Transformar a imagem de cada cliente em um ativo que gera confiança e vendas.</p>
-              </article>
-              <article class="glass-card p-6">
-                <h3 class="mvv-title">Visão</h3>
-                <p class="mvv-text">Ser referência em produção criativa de alto padrão no litoral e em todo o Brasil.</p>
-              </article>
-              <article class="glass-card p-6">
-                <h3 class="mvv-title">Valores</h3>
-                <p class="mvv-text">Excelência, transparência, prazos honrados e obsessão por resultado.</p>
-              </article>
-            </div>
-          </div>
+<!-- Menu mobile — abre como placa direcional -->
+<div id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu de navegação">
+  <div class="mx-auto max-w-md px-6 pt-8 pb-28 flex flex-col min-h-full">
+    <div class="flex items-center justify-between mb-8">
+      <span class="font-heading font-bold text-white text-lg">Menu de rota</span>
+      <button id="menuClose" type="button" class="flex items-center justify-center w-11 h-11 rounded-lg border border-white/25 text-white" aria-label="Fechar menu">
+        <svg class="w-6 h-6" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Navegação mobile" class="flex flex-col gap-2 font-heading font-semibold text-lg">
+      <a href="#inicio" class="flex items-center justify-between text-white border-b border-white/10 py-4"><span>Início</span><svg class="w-5 h-5 text-hmyellow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      <a href="#categoria-a" class="flex items-center justify-between text-white border-b border-white/10 py-4"><span>Categoria A — Moto</span><svg class="w-5 h-5 text-hmyellow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      <a href="#categoria-b" class="flex items-center justify-between text-white border-b border-white/10 py-4"><span>Categoria B — Carro</span><svg class="w-5 h-5 text-hmyellow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      <a href="#prova-pratica" class="flex items-center justify-between text-white border-b border-white/10 py-4"><span>Prova prática</span><svg class="w-5 h-5 text-hmyellow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      <a href="#habilitados" class="flex items-center justify-between text-white border-b border-white/10 py-4"><span>Habilitados</span><svg class="w-5 h-5 text-hmyellow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      <a href="#metodos" class="flex items-center justify-between text-white border-b border-white/10 py-4"><span>Métodos</span><svg class="w-5 h-5 text-hmyellow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      <a href="#instrutores" class="flex items-center justify-between text-white border-b border-white/10 py-4"><span>Instrutores</span><svg class="w-5 h-5 text-hmyellow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      <a href="#localizacao" class="flex items-center justify-between text-white border-b border-white/10 py-4"><span>Localização</span><svg class="w-5 h-5 text-hmyellow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      <a href="#contato" class="flex items-center justify-between text-white py-4"><span>Agendar</span><svg class="w-5 h-5 text-hmyellow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+    </nav>
 
-          <!-- Painel lateral com números -->
-          <div class="lg:col-span-5" data-reveal>
-            <div class="about-panel">
-              <span class="viewfinder vf-tl" aria-hidden="true"></span>
-              <span class="viewfinder vf-br" aria-hidden="true"></span>
+    <div class="mt-auto pt-8 grid grid-cols-2 gap-3">
+      <a href="#" data-wa="main" data-wa-msg="Olá! Gostaria de receber informações sobre as aulas práticas da HMHL Treinamentos e consultar os horários disponíveis." class="btn btn-whatsapp"><svg class="w-4 h-4" aria-hidden="true"><use href="#icon-whatsapp"/></svg> WhatsApp</a>
+      <a href="tel:+5512981906077" class="btn btn-secondary !bg-transparent !text-white !border-white/40"><svg class="w-4 h-4" aria-hidden="true"><use href="#icon-phone"/></svg> Ligar</a>
+      <a href="https://www.instagram.com/" class="btn btn-secondary !bg-transparent !text-white !border-white/40" aria-label="Instagram da HMHL Treinamentos (link a confirmar)"><svg class="w-4 h-4" aria-hidden="true"><use href="#icon-instagram"/></svg> Instagram</a>
+      <a href="#localizacao" class="btn btn-secondary !bg-transparent !text-white !border-white/40"><svg class="w-4 h-4" aria-hidden="true"><use href="#icon-route"/></svg> Rota</a>
+    </div>
+  </div>
+</div>
 
-              <img src="assets/images/logo_amvision.jpeg" alt="Monograma A&M Vision"
-                   class="about-logo" loading="lazy" />
+<main id="conteudo-principal">
 
-              <div class="about-metrics">
-                <div><strong class="counter" data-target="500" data-suffix="+">0</strong><span>projetos</span></div>
-                <div><strong class="counter" data-target="98" data-suffix="%">0</strong><span>clientes satisfeitos</span></div>
-                <div><strong class="counter" data-target="120" data-suffix="+">0</strong><span>marcas atendidas</span></div>
-                <div><strong class="counter" data-target="8" data-suffix=" anos">0</strong><span>de experiência</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<!-- ==========================================================================
+     1. ABERTURA — PONTO DE PARTIDA (Cruzamento visto de cima)
+     ========================================================================== -->
+<section id="inicio" class="relative road-surface text-white pt-14 pb-16 md:pt-20 md:pb-24 overflow-hidden" aria-label="Abertura">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap gap-2 mb-6 reveal">
+      <span class="chip !bg-white/5 !border-white/15 !text-graylight">Categorias A e B</span>
+      <span class="chip !bg-white/5 !border-white/15 !text-graylight">São Sebastião — SP</span>
+      <span class="chip !bg-white/5 !border-white/15 !text-graylight">Rua Minas Gerais, 221 — Centro</span>
+    </div>
 
-    <!-- ============================================================
-         SERVIÇOS
-         ============================================================ -->
-    <section id="servicos" class="section">
-      <div class="mx-auto max-w-content px-6 lg:px-8">
-        <header class="section-head">
-          <p class="eyebrow" data-reveal>O que fazemos</p>
-          <h2 class="section-title" data-reveal>Quatro frentes, <span class="serif-accent">uma visão.</span></h2>
-          <p class="section-lead mx-auto" data-reveal>
-            Estúdio completo para dar à sua marca uma presença profissional em vídeo, no ar, nas redes e na web.
-          </p>
-        </header>
-
-        <div class="mt-16 grid gap-6 md:grid-cols-2">
-          <!-- Card 1 -->
-          <article class="service-card tilt" data-reveal>
-            <div class="service-icon">🎥</div>
-            <h3 class="service-title">Produção Audiovisual</h3>
-            <p class="service-desc">Vídeos que contam a história da sua marca com direção, cor e áudio de cinema.</p>
-            <ul class="service-list">
-              <li>Vídeo institucional</li>
-              <li>Comercial &amp; publicidade</li>
-              <li>Cobertura de eventos</li>
-            </ul>
-            <span class="service-index" aria-hidden="true">01</span>
-          </article>
-
-          <!-- Card 2 -->
-          <article class="service-card tilt" data-reveal>
-            <div class="service-icon">🚁</div>
-            <h3 class="service-title">Filmagens com Drone</h3>
-            <p class="service-desc">Imagens aéreas em alta resolução que dão escala e impacto a qualquer projeto.</p>
-            <ul class="service-list">
-              <li>Turismo &amp; paisagens</li>
-              <li>Construção &amp; obras</li>
-              <li>Imóveis &amp; empreendimentos</li>
-            </ul>
-            <span class="service-index" aria-hidden="true">02</span>
-          </article>
-
-          <!-- Card 3 -->
-          <article class="service-card tilt" data-reveal>
-            <div class="service-icon">📱</div>
-            <h3 class="service-title">Gestão de Redes Sociais</h3>
-            <p class="service-desc">Planejamento, conteúdo e design pensados para crescer com constância.</p>
-            <ul class="service-list">
-              <li>Planejamento de conteúdo</li>
-              <li>Design &amp; identidade visual</li>
-              <li>Crescimento &amp; engajamento</li>
-            </ul>
-            <span class="service-index" aria-hidden="true">03</span>
-          </article>
-
-          <!-- Card 4 -->
-          <article class="service-card tilt" data-reveal>
-            <div class="service-icon">💻</div>
-            <h3 class="service-title">Desenvolvimento de Sites</h3>
-            <p class="service-desc">Sites rápidos, responsivos e otimizados para transformar visitas em clientes.</p>
-            <ul class="service-list">
-              <li>Landing pages de conversão</li>
-              <li>Sites institucionais responsivos</li>
-              <li>Otimização SEO</li>
-            </ul>
-            <span class="service-index" aria-hidden="true">04</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         DIFERENCIAIS
-         ============================================================ -->
-    <section id="diferenciais" class="section">
-      <div class="mx-auto max-w-content px-6 lg:px-8">
-        <header class="section-head">
-          <p class="eyebrow" data-reveal>Por que a A&amp;M</p>
-          <h2 class="section-title" data-reveal>O padrão está nos <span class="serif-accent">detalhes.</span></h2>
-        </header>
-
-        <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- Cada diferencial -->
-          <div class="feature-card" data-reveal>
-            <span class="feature-check">✓</span>
-            <div><h3 class="feature-title">Atendimento personalizado</h3>
-            <p class="feature-text">Você fala direto com quem cria. Sem ruído, sem terceirização.</p></div>
-          </div>
-          <div class="feature-card" data-reveal>
-            <span class="feature-check">✓</span>
-            <div><h3 class="feature-title">Alta qualidade</h3>
-            <p class="feature-text">Acabamento de estúdio em cada frame, post e página.</p></div>
-          </div>
-          <div class="feature-card" data-reveal>
-            <span class="feature-check">✓</span>
-            <div><h3 class="feature-title">Equipamentos profissionais</h3>
-            <p class="feature-text">Câmeras, drones e áudio de nível broadcast.</p></div>
-          </div>
-          <div class="feature-card" data-reveal>
-            <span class="feature-check">✓</span>
-            <div><h3 class="feature-title">Entrega rápida</h3>
-            <p class="feature-text">Cronograma claro e prazos que a gente cumpre.</p></div>
-          </div>
-          <div class="feature-card" data-reveal>
-            <span class="feature-check">✓</span>
-            <div><h3 class="feature-title">Estratégia de marketing</h3>
-            <p class="feature-text">Beleza com propósito: tudo pensado para converter.</p></div>
-          </div>
-          <div class="feature-card" data-reveal>
-            <span class="feature-check">✓</span>
-            <div><h3 class="feature-title">Foco em resultados</h3>
-            <p class="feature-text">Métricas de verdade: alcance, leads e vendas.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         PORTFÓLIO
-         ============================================================ -->
-    <section id="portfolio" class="section">
-      <div class="mx-auto max-w-content px-6 lg:px-8">
-        <header class="section-head-row">
-          <div>
-            <p class="eyebrow" data-reveal>Trabalhos</p>
-            <h2 class="section-title" data-reveal>Portfólio <span class="serif-accent">selecionado.</span></h2>
-          </div>
-          <!-- Filtros -->
-          <div class="portfolio-filters" data-reveal role="tablist" aria-label="Filtrar projetos">
-            <button class="filter-btn is-active" data-filter="all">Todos</button>
-            <button class="filter-btn" data-filter="video">Vídeo</button>
-            <button class="filter-btn" data-filter="drone">Drone</button>
-            <button class="filter-btn" data-filter="social">Social</button>
-            <button class="filter-btn" data-filter="web">Web</button>
-          </div>
-        </header>
-
-        <!-- Galeria (pôsteres cinematográficos gerados em CSS) -->
-        <div id="portfolioGrid" class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-
-          <a href="#contato" data-whatsapp class="poster theme-1" data-category="drone" data-reveal aria-label="Projeto Costa Norte — Drone">
-            <span class="poster-tc" aria-hidden="true">TAKE 01</span>
-            <span class="poster-cat">Drone · Aéreas</span>
-            <div class="poster-body"><h3 class="poster-title">Costa Norte</h3><p class="poster-meta">Turismo &amp; paisagem</p></div>
-            <span class="poster-arrow" aria-hidden="true">↗</span>
-          </a>
-
-          <a href="https://www.instagram.com/reel/DaxuunSuebN/" target="_blank" rel="noopener noreferrer" class="poster theme-2" data-category="video" data-reveal aria-label="Assistir reel Fundadora no Instagram">
-            <span class="poster-tc" aria-hidden="true">TAKE 02</span>
-            <span class="poster-cat">Audiovisual · Instagram Reels</span>
-            <div class="poster-body"><h3 class="poster-title">Fundadora</h3><p class="poster-meta">Vídeo de marca — ver no Instagram</p></div>
-            <span class="poster-arrow" aria-hidden="true">↗</span>
-          </a>
-
-          <a href="#contato" data-whatsapp class="poster theme-3" data-category="social" data-reveal aria-label="Projeto Marévora — Social Media">
-            <span class="poster-tc" aria-hidden="true">TAKE 03</span>
-            <span class="poster-cat">Redes Sociais</span>
-            <div class="poster-body"><h3 class="poster-title">Marévora</h3><p class="poster-meta">Gestão &amp; conteúdo</p></div>
-            <span class="poster-arrow" aria-hidden="true">↗</span>
-          </a>
-
-          <a href="#contato" data-whatsapp class="poster theme-4" data-category="web" data-reveal aria-label="Projeto Studio Lumen — Website">
-            <span class="poster-tc" aria-hidden="true">TAKE 04</span>
-            <span class="poster-cat">Web · Institucional</span>
-            <div class="poster-body"><h3 class="poster-title">Studio Lumen</h3><p class="poster-meta">Site responsivo</p></div>
-            <span class="poster-arrow" aria-hidden="true">↗</span>
-          </a>
-
-          <a href="https://www.instagram.com/reel/Da8SGt6uerH/" target="_blank" rel="noopener noreferrer" class="poster theme-5" data-category="video" data-reveal aria-label="Assistir reel Réveillon Vista no Instagram">
-            <span class="poster-tc" aria-hidden="true">TAKE 05</span>
-            <span class="poster-cat">Audiovisual · Instagram Reels</span>
-            <div class="poster-body"><h3 class="poster-title">Réveillon Vista</h3><p class="poster-meta">Cobertura completa — ver no Instagram</p></div>
-            <span class="poster-arrow" aria-hidden="true">↗</span>
-          </a>
-
-          <a href="#contato" data-whatsapp class="poster theme-6" data-category="drone" data-reveal aria-label="Projeto Alto Verde — Imóveis">
-            <span class="poster-tc" aria-hidden="true">TAKE 06</span>
-            <span class="poster-cat">Drone · Imóveis</span>
-            <div class="poster-body"><h3 class="poster-title">Alto Verde</h3><p class="poster-meta">Empreendimento</p></div>
-            <span class="poster-arrow" aria-hidden="true">↗</span>
-          </a>
-
-          <a href="https://www.instagram.com/reel/Da-p3vxOGmb/" target="_blank" rel="noopener noreferrer" class="poster theme-1" data-category="video" data-reveal aria-label="Assistir reel no Instagram da A&M Vision">
-            <span class="poster-tc" aria-hidden="true">TAKE 07</span>
-            <span class="poster-cat">Audiovisual · Instagram Reels</span>
-            <div class="poster-body"><h3 class="poster-title">Direto do Instagram</h3><p class="poster-meta">@amvision.br — ver reel</p></div>
-            <span class="poster-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-
-        <p class="mt-10 text-center text-sm text-muted" data-reveal>
-          Quer ver mais? <a href="#contato" data-whatsapp class="link-underline">Peça nosso portfólio completo</a>.
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <p class="section-eyebrow !text-hmyellow mb-3">HMHL Treinamentos · Rota da Confiança</p>
+        <h1 class="font-heading font-bold text-3xl sm:text-4xl md:text-5xl leading-[1.12] mb-5">
+          Da insegurança ao controle: cada aula é um novo trecho do caminho.
+        </h1>
+        <p class="text-graylight text-base sm:text-lg mb-8 max-w-xl">
+          Aulas práticas de carro e moto em São Sebastião para candidatos à primeira habilitação e pessoas que desejam dirigir com mais segurança e confiança.
         </p>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         PROCESSO DE TRABALHO
-         ============================================================ -->
-    <section id="processo" class="section">
-      <div class="mx-auto max-w-content px-6 lg:px-8">
-        <header class="section-head">
-          <p class="eyebrow" data-reveal>Como trabalhamos</p>
-          <h2 class="section-title" data-reveal>Do briefing à <span class="serif-accent">entrega.</span></h2>
-          <p class="section-lead mx-auto" data-reveal>
-            Um processo transparente, em seis passos, para você saber exatamente onde seu projeto está.
-          </p>
-        </header>
-
-        <ol class="timeline mt-16">
-          <li class="timeline-item" data-reveal>
-            <span class="timeline-node">01</span>
-            <div class="timeline-content">
-              <h3 class="timeline-title">Briefing</h3>
-              <p class="timeline-text">Escutamos sua marca, seus objetivos e seu público para alinhar expectativas.</p>
-            </div>
-          </li>
-          <li class="timeline-item" data-reveal>
-            <span class="timeline-node">02</span>
-            <div class="timeline-content">
-              <h3 class="timeline-title">Planejamento</h3>
-              <p class="timeline-text">Roteiro, cronograma e estratégia. Cada detalhe pensado antes de gravar.</p>
-            </div>
-          </li>
-          <li class="timeline-item" data-reveal>
-            <span class="timeline-node">03</span>
-            <div class="timeline-content">
-              <h3 class="timeline-title">Produção</h3>
-              <p class="timeline-text">Câmeras, drones e equipe em campo capturando o melhor da sua marca.</p>
-            </div>
-          </li>
-          <li class="timeline-item" data-reveal>
-            <span class="timeline-node">04</span>
-            <div class="timeline-content">
-              <h3 class="timeline-title">Edição</h3>
-              <p class="timeline-text">Montagem, correção de cor, trilha e acabamento com padrão de estúdio.</p>
-            </div>
-          </li>
-          <li class="timeline-item" data-reveal>
-            <span class="timeline-node">05</span>
-            <div class="timeline-content">
-              <h3 class="timeline-title">Entrega</h3>
-              <p class="timeline-text">Arquivos otimizados para cada canal, no formato certo e no prazo.</p>
-            </div>
-          </li>
-          <li class="timeline-item" data-reveal>
-            <span class="timeline-node">06</span>
-            <div class="timeline-content">
-              <h3 class="timeline-title">Suporte</h3>
-              <p class="timeline-text">Acompanhamento pós-entrega para garantir que tudo performe de verdade.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         DEPOIMENTOS
-         ============================================================ -->
-    <section id="depoimentos" class="section">
-      <div class="mx-auto max-w-content px-6 lg:px-8">
-        <header class="section-head">
-          <p class="eyebrow" data-reveal>Depoimentos</p>
-          <h2 class="section-title" data-reveal>Quem confia, <span class="serif-accent">recomenda.</span></h2>
-        </header>
-      </div>
-
-      <!-- Marquee suave (2 trilhas) -->
-      <div class="marquee mt-16" data-reveal>
-        <div class="marquee-track">
-          <!-- Trilha (duplicada via JS para loop contínuo) -->
-          <figure class="testimonial">
-            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
-            <blockquote>“A A&amp;M Vision entregou um vídeo institucional que elevou totalmente a percepção da nossa marca. Profissionalismo do primeiro contato à entrega.”</blockquote>
-            <figcaption><span class="t-name">Marina Alcântara</span><span class="t-role">CEO · Alcântara Joias</span></figcaption>
-          </figure>
-          <figure class="testimonial">
-            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
-            <blockquote>“As imagens de drone do nosso empreendimento aceleraram as vendas. Ficou com cara de campanha de cinema.”</blockquote>
-            <figcaption><span class="t-name">Rafael Nogueira</span><span class="t-role">Diretor · Construtora Verde Mar</span></figcaption>
-          </figure>
-          <figure class="testimonial">
-            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
-            <blockquote>“Assumiram nossas redes e em três meses dobramos o alcance. Conteúdo lindo e estratégico, na medida certa.”</blockquote>
-            <figcaption><span class="t-name">Juliana Prado</span><span class="t-role">Sócia · Restaurante Maré Alta</span></figcaption>
-          </figure>
-          <figure class="testimonial">
-            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
-            <blockquote>“O site novo é rápido, elegante e converte. Recebemos mais orçamentos na primeira semana do que no ano anterior.”</blockquote>
-            <figcaption><span class="t-name">Eduardo Lima</span><span class="t-role">Fundador · Studio Lumen</span></figcaption>
-          </figure>
-          <figure class="testimonial">
-            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
-            <blockquote>“Cobriram nosso evento do início ao fim com um cuidado impressionante. O resultado emocionou toda a equipe.”</blockquote>
-            <figcaption><span class="t-name">Carla Bianchi</span><span class="t-role">Produtora · Vista Eventos</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         CTA
-         ============================================================ -->
-    <section id="contato" class="section">
-      <div class="mx-auto max-w-content px-6 lg:px-8">
-        <div class="cta-panel" data-reveal>
-          <span class="viewfinder vf-tl" aria-hidden="true"></span>
-          <span class="viewfinder vf-tr" aria-hidden="true"></span>
-          <span class="viewfinder vf-bl" aria-hidden="true"></span>
-          <span class="viewfinder vf-br" aria-hidden="true"></span>
-
-          <p class="eyebrow">Vamos começar</p>
-          <h2 class="cta-title font-display">
-            Vamos transformar <span class="serif-accent">sua marca?</span>
-          </h2>
-          <p class="cta-text">
-            Conte sua ideia. Respondemos rápido, sem compromisso, com um plano feito
-            sob medida para os seus objetivos.
-          </p>
-          <a href="#" data-whatsapp class="btn-whatsapp magnetic">
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-            </svg>
-            <span>Falar no WhatsApp agora</span>
+        <div class="flex flex-wrap gap-3">
+          <a href="#contato" class="btn btn-yellow">
+            <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-flag"/></svg> Agendar uma aula
           </a>
-          <p class="cta-note">Resposta em minutos, de segunda a sábado.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ============================================================
-       RODAPÉ
-       ============================================================ -->
-  <footer class="footer">
-    <div class="mx-auto max-w-content px-6 lg:px-8">
-      <div class="grid gap-12 pb-14 md:grid-cols-12">
-        <!-- Marca -->
-        <div class="md:col-span-5">
-          <a href="#inicio" class="flex items-center gap-3">
-            <img src="assets/images/logo_amvision.jpeg" alt="Logo A&M Vision"
-                 class="h-10 w-10 rounded-lg object-cover ring-1 ring-white/10" loading="lazy" />
-            <span class="font-display text-lg font-600">A&amp;M <span class="text-muted font-400">Vision</span></span>
+          <a href="#escolha" class="btn btn-secondary !bg-transparent !border-white/40 !text-white hover:!bg-white/10">
+            <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-target"/></svg> Escolher meu objetivo
           </a>
-          <p class="mt-5 max-w-sm text-sm leading-relaxed text-muted">
-            Produção audiovisual, drone, redes sociais e sites. Damos à sua marca uma
-            imagem de alto padrão — do roteiro ao resultado.
-          </p>
-        </div>
-
-        <!-- Navegação -->
-        <nav class="md:col-span-3" aria-label="Rodapé — navegação">
-          <h3 class="footer-h">Navegação</h3>
-          <ul class="footer-links">
-            <li><a href="#sobre">Sobre</a></li>
-            <li><a href="#servicos">Serviços</a></li>
-            <li><a href="#portfolio">Portfólio</a></li>
-            <li><a href="#processo">Processo</a></li>
-            <li><a href="#depoimentos">Depoimentos</a></li>
-          </ul>
-        </nav>
-
-        <!-- Contato / redes -->
-        <div class="md:col-span-4">
-          <h3 class="footer-h">Contato</h3>
-          <ul class="footer-links">
-            <li><a href="https://www.instagram.com/amvision.br" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a href="#" data-whatsapp>WhatsApp — (12) 99260-1435</a></li>
-            <li><a href="#" data-whatsapp="secondary">WhatsApp — (12) 99187-0606</a></li>
-            <li><a href="mailto:contato@amvision.com.br">contato@amvision.com.br</a></li>
-          </ul>
-          <a href="#contato" data-whatsapp class="btn-primary mt-6 inline-flex">
-            <span>Solicitar orçamento</span>
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a href="#" data-wa="main" data-wa-msg="Olá! Gostaria de receber informações sobre as aulas práticas da HMHL Treinamentos e consultar os horários disponíveis." class="btn btn-whatsapp">
+            <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Falar pelo WhatsApp
           </a>
         </div>
       </div>
 
-      <div class="footer-bottom">
-        <p>© <span id="year">2026</span> A&amp;M Vision. Todos os direitos reservados.</p>
-        <p class="text-muted">Feito com precisão e visão.</p>
+      <!-- Cruzamento visto de cima — desktop; vira 4 botões grandes no mobile -->
+      <div class="reveal">
+        <div class="crossroad" role="group" aria-label="Escolha rápida de rota">
+          <div class="crossroad__hub">
+            <span class="font-heading font-bold text-sm leading-tight">HMHL<br>Treinamentos</span>
+            <span class="lane-dashed w-10 mt-2" aria-hidden="true"></span>
+          </div>
+
+          <a href="#categoria-a" class="route-card crossroad__n">
+            <span class="route-card__icon"><svg class="w-6 h-6" aria-hidden="true"><use href="#icon-moto"/></svg></span>
+            <span class="font-heading font-semibold text-graphite text-sm">Categoria A<br><span class="font-normal text-asphalt text-xs">Aulas de moto</span></span>
+          </a>
+          <a href="#categoria-b" class="route-card crossroad__w">
+            <span class="route-card__icon"><svg class="w-6 h-6" aria-hidden="true"><use href="#icon-car"/></svg></span>
+            <span class="font-heading font-semibold text-graphite text-sm">Categoria B<br><span class="font-normal text-asphalt text-xs">Aulas de carro</span></span>
+          </a>
+          <a href="#prova-pratica" class="route-card crossroad__e">
+            <span class="route-card__icon"><svg class="w-6 h-6" aria-hidden="true"><use href="#icon-signpost"/></svg></span>
+            <span class="font-heading font-semibold text-graphite text-sm">Prova prática<br><span class="font-normal text-asphalt text-xs">Preparação DETRAN</span></span>
+          </a>
+          <a href="#habilitados" class="route-card crossroad__s">
+            <span class="route-card__icon"><svg class="w-6 h-6" aria-hidden="true"><use href="#icon-compass"/></svg></span>
+            <span class="font-heading font-semibold text-graphite text-sm">Voltar a dirigir<br><span class="font-normal text-asphalt text-xs">Mais confiança</span></span>
+          </a>
+        </div>
       </div>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <!-- Botão voltar ao topo -->
-  <button id="backToTop" class="back-to-top" aria-label="Voltar ao topo">
-    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </button>
+<!-- ==========================================================================
+     3. ESCOLHA SEU CAMINHO
+     ========================================================================== -->
+<section id="escolha" class="py-16 md:py-24 bg-white" aria-label="Escolha seu objetivo">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-10 reveal">
+      <p class="section-eyebrow mb-2">Escolha seu caminho</p>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl mb-3">Qual é o seu objetivo neste momento?</h2>
+      <p class="text-asphalt">Selecione a placa que mais combina com você. O plano de aulas sempre depende do seu nível atual, avaliado pelo instrutor.</p>
+    </div>
 
-  <!-- ===================== SCRIPTS ===================== -->
-  <!-- GSAP + ScrollTrigger (animações) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <!-- Lógica do site -->
-  <script src="js/main.js" defer></script>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" role="group" aria-label="Placas de objetivo">
+      <button type="button" data-goal aria-pressed="false"
+        data-goal-title="Primeira habilitação"
+        data-goal-text="Treinamento prático voltado a candidatos no processo da primeira habilitação, respeitando as etapas e exigências aplicáveis."
+        data-goal-note="O plano de aulas depende do seu nível atual, avaliado pelo instrutor."
+        data-goal-msg="Olá! Gostaria de receber informações sobre as aulas práticas da HMHL Treinamentos e consultar os horários disponíveis para a primeira habilitação."
+        class="route-card text-left">
+        <span class="route-card__icon"><svg class="w-6 h-6" aria-hidden="true"><use href="#icon-flag"/></svg></span>
+        <span><span class="font-heading font-semibold block">Primeira habilitação</span><span class="text-sm text-asphalt">Quero praticar para o processo da primeira habilitação.</span></span>
+      </button>
+
+      <button type="button" data-goal aria-pressed="false"
+        data-goal-title="Categoria A — Moto"
+        data-goal-text="Aulas práticas de moto voltadas ao controle, à observação, à segurança e à preparação de acordo com o seu objetivo."
+        data-goal-note="O plano de aulas depende do seu nível atual, avaliado pelo instrutor."
+        data-goal-msg="Olá! Gostaria de receber informações sobre as aulas práticas de moto, Categoria A, da HMHL Treinamentos."
+        class="route-card text-left">
+        <span class="route-card__icon"><svg class="w-6 h-6" aria-hidden="true"><use href="#icon-moto"/></svg></span>
+        <span><span class="font-heading font-semibold block">Categoria A</span><span class="text-sm text-asphalt">Quero realizar aulas práticas de moto.</span></span>
+      </button>
+
+      <button type="button" data-goal aria-pressed="false"
+        data-goal-title="Categoria B — Carro"
+        data-goal-text="Aulas práticas de carro organizadas conforme sua experiência, dificuldades e objetivo."
+        data-goal-note="O plano de aulas depende do seu nível atual, avaliado pelo instrutor."
+        data-goal-msg="Olá! Gostaria de receber informações sobre as aulas práticas de carro, Categoria B."
+        class="route-card text-left">
+        <span class="route-card__icon"><svg class="w-6 h-6" aria-hidden="true"><use href="#icon-car"/></svg></span>
+        <span><span class="font-heading font-semibold block">Categoria B</span><span class="text-sm text-asphalt">Quero realizar aulas práticas de carro.</span></span>
+      </button>
+
+      <button type="button" data-goal aria-pressed="false"
+        data-goal-title="Prova prática"
+        data-goal-text="Treinamento com atenção aos procedimentos e detalhes observados na avaliação prática do DETRAN."
+        data-goal-note="O treinamento não garante aprovação. O resultado depende do desempenho individual e da avaliação do órgão responsável."
+        data-goal-msg="Olá! Estou me preparando para a prova prática do DETRAN e gostaria de consultar os horários disponíveis."
+        class="route-card text-left">
+        <span class="route-card__icon"><svg class="w-6 h-6" aria-hidden="true"><use href="#icon-signpost"/></svg></span>
+        <span><span class="font-heading font-semibold block">Prova prática</span><span class="text-sm text-asphalt">Quero me preparar para a avaliação prática do DETRAN.</span></span>
+      </button>
+
+      <button type="button" data-goal aria-pressed="false"
+        data-goal-title="Já sou habilitado"
+        data-goal-text="Aulas para quem já possui habilitação, mas deseja praticar situações específicas e ganhar mais confiança ao volante ou no guidão."
+        data-goal-note="O plano de aulas depende do seu nível atual, avaliado pelo instrutor."
+        data-goal-msg="Olá! Já sou habilitado, mas quero realizar aulas para dirigir com mais confiança."
+        class="route-card text-left">
+        <span class="route-card__icon"><svg class="w-6 h-6" aria-hidden="true"><use href="#icon-check"/></svg></span>
+        <span><span class="font-heading font-semibold block">Já sou habilitado</span><span class="text-sm text-asphalt">Tenho habilitação, mas quero ganhar mais confiança.</span></span>
+      </button>
+
+      <button type="button" data-goal aria-pressed="false"
+        data-goal-title="Tenho receio de dirigir"
+        data-goal-text="Treinamento que começa pela escuta das suas dificuldades e avança de forma gradual, respeitando seu ritmo e segurança."
+        data-goal-note="O objetivo é desenvolver confiança progressiva — não eliminar o desconforto em uma única aula."
+        data-goal-msg="Olá! Tenho insegurança ou receio de dirigir e gostaria de conhecer a metodologia da HMHL Treinamentos."
+        class="route-card text-left">
+        <span class="route-card__icon"><svg class="w-6 h-6" aria-hidden="true"><use href="#icon-heart"/></svg></span>
+        <span><span class="font-heading font-semibold block">Tenho medo de dirigir</span><span class="text-sm text-asphalt">Quero retomar a direção com orientação e respeito ao meu ritmo.</span></span>
+      </button>
+
+      <button type="button" data-goal aria-pressed="false"
+        data-goal-title="Direção urbana"
+        data-goal-text="Prática voltada à condução em vias urbanas: observação, sinalização, fluxo e situações comuns do dia a dia."
+        data-goal-note="O plano de aulas depende do seu nível atual, avaliado pelo instrutor."
+        data-goal-msg="Olá! Gostaria de melhorar minha condução na cidade com a HMHL Treinamentos."
+        class="route-card text-left">
+        <span class="route-card__icon"><svg class="w-6 h-6" aria-hidden="true"><use href="#icon-pin"/></svg></span>
+        <span><span class="font-heading font-semibold block">Direção urbana</span><span class="text-sm text-asphalt">Quero melhorar minha condução na cidade.</span></span>
+      </button>
+
+      <button type="button" data-goal aria-pressed="false"
+        data-goal-title="Direção em via rural"
+        data-goal-text="Prática de situações relacionadas a vias rurais, com atenção à observação e à segurança."
+        data-goal-note="O plano de aulas depende do seu nível atual, avaliado pelo instrutor."
+        data-goal-msg="Olá! Gostaria de praticar situações relacionadas a vias rurais com a HMHL Treinamentos."
+        class="route-card text-left">
+        <span class="route-card__icon"><svg class="w-6 h-6" aria-hidden="true"><use href="#icon-route"/></svg></span>
+        <span><span class="font-heading font-semibold block">Direção em via rural</span><span class="text-sm text-asphalt">Quero praticar situações relacionadas a vias rurais.</span></span>
+      </button>
+
+      <button type="button" data-goal aria-pressed="false"
+        data-goal-title="Direção econômica"
+        data-goal-text="Hábitos de condução mais eficiente, com atenção ao planejamento e à suavidade ao dirigir."
+        data-goal-note="O plano de aulas depende do seu nível atual, avaliado pelo instrutor."
+        data-goal-msg="Olá! Quero aprender hábitos de condução mais eficiente com a HMHL Treinamentos."
+        class="route-card text-left">
+        <span class="route-card__icon"><svg class="w-6 h-6" aria-hidden="true"><use href="#icon-leaf"/></svg></span>
+        <span><span class="font-heading font-semibold block">Direção econômica</span><span class="text-sm text-asphalt">Quero aprender hábitos de condução mais eficiente.</span></span>
+      </button>
+
+      <button type="button" data-goal aria-pressed="false"
+        data-goal-title="Outro objetivo"
+        data-goal-text="Prefere explicar diretamente aos instrutores? Sem problema — conte sua situação pelo WhatsApp."
+        data-goal-note=""
+        data-goal-msg="Olá! Gostaria de conversar sobre meu objetivo diretamente com um instrutor da HMHL Treinamentos."
+        class="route-card text-left">
+        <span class="route-card__icon"><svg class="w-6 h-6" aria-hidden="true"><use href="#icon-compass"/></svg></span>
+        <span><span class="font-heading font-semibold block">Outro objetivo</span><span class="text-sm text-asphalt">Prefiro explicar diretamente aos instrutores.</span></span>
+      </button>
+    </div>
+
+    <div id="goalResult" hidden class="mt-8 p-6 md:p-8 rounded-2xl bg-blueLight border border-blueMain/20 reveal is-visible">
+      <p class="font-heading font-bold text-lg mb-2" data-goal-title></p>
+      <p class="text-asphalt mb-2" data-goal-text></p>
+      <p class="text-sm text-blueDeep font-medium mb-5" data-goal-note></p>
+      <a href="#" data-goal-cta class="btn btn-whatsapp"><svg class="w-5 h-5" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Falar pelo WhatsApp</a>
+    </div>
+
+    <p class="text-xs text-asphalt/80 mt-6 max-w-2xl">Esta ferramenta é apenas um guia de orientação inicial. Ela não avalia sua capacidade de dirigir, não garante aprovação, não define a quantidade de aulas automaticamente e não substitui a avaliação presencial do instrutor.</p>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     4. DUAS ROTAS DE ENSINO
+     ========================================================================== -->
+<section id="metodos" class="py-16 md:py-24 bg-ice" aria-label="Métodos de ensino">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-10 reveal">
+      <p class="section-eyebrow mb-2">Duas rotas de ensino</p>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl">Cada objetivo pede um trajeto diferente.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="reveal bg-white rounded-2xl border border-graylight p-7 md:p-9">
+        <span class="chip mb-4"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-signpost"/></svg> Rota 1</span>
+        <h3 class="font-heading font-bold text-xl mb-3">Treinamento voltado para a avaliação prática.</h3>
+        <ul class="space-y-2.5 text-asphalt text-sm mb-6">
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-blueMain shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Compreensão das etapas da prova</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-blueMain shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Controle do veículo e observação</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-blueMain shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Sinalização e posicionamento</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-blueMain shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Prática das manobras aplicáveis</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-blueMain shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Correção de dificuldades recorrentes</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-blueMain shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Organização emocional para o dia da prova</li>
+        </ul>
+        <p class="text-xs bg-blueLight text-blueDeep rounded-lg p-3">O treinamento não garante aprovação. O resultado depende do desempenho individual e da avaliação realizada pelo órgão responsável.</p>
+      </div>
+
+      <div class="reveal bg-graphite text-white rounded-2xl p-7 md:p-9">
+        <span class="chip !bg-white/10 !border-white/20 !text-graylight mb-4"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-compass"/></svg> Rota 2</span>
+        <h3 class="font-heading font-bold text-xl mb-3">Treinamento voltado para uma condução segura e consciente.</h3>
+        <ul class="space-y-2.5 text-graylight text-sm mb-6">
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Direção urbana e em vias rurais</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Observação do ambiente e antecipação</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Condução eficiente e econômica</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Estacionamento e controle do veículo</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Confiança progressiva</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Respeito às regras e convivência no trânsito</li>
+        </ul>
+        <p class="text-xs bg-white/10 rounded-lg p-3">A condução defensiva orienta a antecipação de riscos — ela não substitui o cumprimento das leis de trânsito.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     5. CATEGORIA A — MOTO
+     ========================================================================== -->
+<section id="categoria-a" class="py-16 md:py-24 bg-white" aria-label="Categoria A — Moto">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-start">
+    <div class="reveal">
+      <p class="section-eyebrow mb-2">Categoria A</p>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl mb-4">Treinamento prático para Categoria A.</h2>
+      <p class="text-asphalt mb-6">Aulas de moto voltadas ao controle, à observação, à segurança e à preparação de acordo com o objetivo do aluno.</p>
+
+      <h3 class="font-heading font-semibold text-base mb-3">O treinamento pode incluir</h3>
+      <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-asphalt mb-6">
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Familiarização com a motocicleta</li>
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Equilíbrio e controle de aceleração</li>
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Frenagem e mudanças de direção</li>
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Observação e posicionamento</li>
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Percurso de prova, quando aplicável</li>
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Condução responsável</li>
+      </ul>
+
+      <p class="text-xs bg-blueLight text-blueDeep rounded-lg p-3 mb-6">Todas as atividades devem ser realizadas com acompanhamento do instrutor e equipamentos de segurança adequados.</p>
+
+      <details class="faq-item mb-6">
+        <summary><span>Detalhes ainda em confirmação</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary>
+        <div class="faq-body text-sm">
+          <p>Modelo e cilindrada da motocicleta, local das aulas, equipamentos fornecidos, necessidade de capacete próprio, duração e quantidade máxima de aulas por dia estão em processo de confirmação com a equipe da HMHL. Consulte esses detalhes diretamente pelo WhatsApp.</p>
+        </div>
+      </details>
+
+      <a href="#" data-wa="main" data-wa-msg="Olá! Gostaria de receber informações sobre as aulas práticas de moto, Categoria A, da HMHL Treinamentos." class="btn btn-whatsapp">
+        <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Falar sobre Categoria A
+      </a>
+    </div>
+
+    <div class="reveal">
+      <div class="photo-frame frame-wipe">
+        <svg class="absolute inset-0 w-full h-full opacity-90" viewBox="0 0 400 500" aria-hidden="true">
+          <circle cx="110" cy="380" r="46" fill="none" stroke="#F2C94C" stroke-width="6"/>
+          <circle cx="300" cy="380" r="46" fill="none" stroke="#F2C94C" stroke-width="6"/>
+          <path d="M150 380h100l32-90h60" fill="none" stroke="#D7EBF5" stroke-width="6" stroke-linecap="round"/>
+          <path d="M255 290 l-35 -55 h-70" fill="none" stroke="#D7EBF5" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <span class="photo-frame__label">Fotografia real do instrutor e da motocicleta utilizada — a inserir após confirmação.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     6. CATEGORIA B — CARRO
+     ========================================================================== -->
+<section id="categoria-b" class="py-16 md:py-24 bg-blueLight" aria-label="Categoria B — Carro">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-start">
+    <div class="reveal lg:order-2">
+      <p class="section-eyebrow mb-2">Categoria B</p>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl mb-4">Treinamento prático para Categoria B.</h2>
+      <p class="text-blueDeep mb-6">Aulas de carro organizadas conforme experiência, dificuldades e objetivo do aluno.</p>
+
+      <h3 class="font-heading font-semibold text-base mb-3">O treinamento pode incluir</h3>
+      <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-blueDeep mb-6">
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-blueMain shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Familiarização e ajustes iniciais</li>
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-blueMain shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Controle em baixa velocidade</li>
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-blueMain shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Sinalização e observação</li>
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-blueMain shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Estacionamento e baliza</li>
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-blueMain shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Condução urbana e em vias rurais</li>
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-blueMain shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Direção econômica e segurança</li>
+      </ul>
+
+      <p class="text-xs bg-white text-blueDeep rounded-lg p-3 mb-6">As aulas devem ser realizadas em condições adequadas e com acompanhamento profissional.</p>
+
+      <details class="faq-item mb-6 !bg-white">
+        <summary><span>Detalhes ainda em confirmação</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary>
+        <div class="faq-body text-sm">
+          <p>Modelo do veículo, câmbio (manual ou automático), duplo comando, local das aulas, disponibilidade noturna e duração estão em processo de confirmação com a equipe da HMHL. Consulte esses detalhes diretamente pelo WhatsApp.</p>
+        </div>
+      </details>
+
+      <a href="#" data-wa="main" data-wa-msg="Olá! Gostaria de receber informações sobre as aulas práticas de carro, Categoria B." class="btn btn-primary">
+        <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Falar sobre Categoria B
+      </a>
+    </div>
+
+    <div class="reveal lg:order-1">
+      <div class="photo-frame frame-wipe" style="background: linear-gradient(155deg, #176A9A, #163B59);">
+        <svg class="absolute inset-0 w-full h-full opacity-90" viewBox="0 0 400 500" aria-hidden="true">
+          <line x1="200" y1="0" x2="200" y2="500" stroke="#F5F7F8" stroke-width="5" stroke-dasharray="20 16"/>
+          <path d="M60 420h280" stroke="#F2C94C" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <span class="photo-frame__label">Fotografia real do instrutor e do veículo utilizado — a inserir após confirmação.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     7. PRIMEIRA HABILITAÇÃO
+     ========================================================================== -->
+<section id="primeira-habilitacao" class="py-16 md:py-24 bg-white" aria-label="Primeira habilitação">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal">
+      <p class="section-eyebrow mb-2">Primeira habilitação</p>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl mb-4">O primeiro caminho começa com orientação.</h2>
+      <p class="text-asphalt mb-8">A HMHL oferece treinamento complementar para candidatos que estão no processo da primeira habilitação, conforme as etapas e exigências aplicáveis.</p>
+
+      <div class="grid sm:grid-cols-2 gap-x-8 gap-y-3 text-sm text-asphalt mb-8">
+        <p class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-blueMain shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Identificação das dificuldades</p>
+        <p class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-blueMain shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Controle progressivo do veículo</p>
+        <p class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-blueMain shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Conhecimento do percurso</p>
+        <p class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-blueMain shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Compreensão das etapas</p>
+        <p class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-blueMain shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Correção de hábitos e observação</p>
+        <p class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-blueMain shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Preparação emocional e prática orientada</p>
+      </div>
+
+      <div class="bg-ice border border-graylight rounded-2xl p-6 mb-6">
+        <p class="font-heading font-semibold mb-1 flex items-center gap-2"><svg class="w-4 h-4 text-blueMain" aria-hidden="true"><use href="#icon-alert"/></svg>Importante</p>
+        <p class="text-sm text-asphalt">A HMHL oferece treinamento complementar para candidatos à primeira habilitação e não substitui as etapas obrigatórias realizadas por um Centro de Formação de Condutores (CFC) autorizado.</p>
+      </div>
+
+      <a href="#" data-wa="main" data-wa-msg="Olá! Estou no processo da primeira habilitação e gostaria de receber informações sobre o treinamento complementar da HMHL." class="btn btn-primary">
+        <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Falar sobre primeira habilitação
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     8. PREPARAÇÃO PARA A PROVA PRÁTICA
+     ========================================================================== -->
+<section id="prova-pratica" class="py-16 md:py-24 bg-graphite text-white" aria-label="Preparação para a prova prática">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-10 reveal">
+      <p class="section-eyebrow !text-hmyellow mb-2">Prova prática</p>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl">Preparação com atenção aos detalhes da avaliação.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+      <div class="reveal border border-white/15 rounded-xl p-5">
+        <svg class="w-6 h-6 text-hmyellow mb-3" aria-hidden="true"><use href="#icon-flag"/></svg>
+        <p class="font-heading font-semibold text-sm mb-1">Procedimentos iniciais</p>
+        <p class="text-xs text-graylight">Observação e ajustes antes de colocar o veículo em movimento.</p>
+      </div>
+      <div class="reveal border border-white/15 rounded-xl p-5">
+        <svg class="w-6 h-6 text-hmyellow mb-3" aria-hidden="true"><use href="#icon-signpost"/></svg>
+        <p class="font-heading font-semibold text-sm mb-1">Sinalização e posicionamento</p>
+        <p class="text-xs text-graylight">Controle do veículo e manobras aplicáveis ao percurso.</p>
+      </div>
+      <div class="reveal border border-white/15 rounded-xl p-5">
+        <svg class="w-6 h-6 text-hmyellow mb-3" aria-hidden="true"><use href="#icon-heart"/></svg>
+        <p class="font-heading font-semibold text-sm mb-1">Gestão da ansiedade</p>
+        <p class="text-xs text-graylight">Correção de dificuldades com simulações orientadas.</p>
+      </div>
+      <div class="reveal border border-white/15 rounded-xl p-5">
+        <svg class="w-6 h-6 text-hmyellow mb-3" aria-hidden="true"><use href="#icon-users"/></svg>
+        <p class="font-heading font-semibold text-sm mb-1">Feedback do instrutor</p>
+        <p class="text-xs text-graylight">Retorno direto sobre os pontos praticados em cada aula.</p>
+      </div>
+    </div>
+
+    <div class="reveal bg-white/5 border border-white/15 rounded-2xl p-6 mb-8 max-w-3xl">
+      <p class="text-sm text-graylight">A avaliação oficial é realizada pelo órgão competente. A HMHL não possui controle sobre o resultado e não promete aprovação, atalhos ou métodos infalíveis.</p>
+    </div>
+
+    <a href="#" data-wa="main" data-wa-msg="Olá! Estou me preparando para a prova prática do DETRAN e gostaria de consultar os horários disponíveis." class="btn btn-yellow">
+      <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Agendar treino para a prova
+    </a>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     9. AULAS PARA HABILITADOS
+     ========================================================================== -->
+<section id="habilitados" class="py-16 md:py-24 bg-white" aria-label="Aulas para habilitados">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-start">
+    <div class="reveal">
+      <p class="section-eyebrow mb-2">Já sou habilitado</p>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl mb-4">Ter habilitação não significa que a confiança aparece imediatamente.</h2>
+      <p class="text-asphalt mb-6">As aulas para habilitados podem ajudar pessoas que ficaram muito tempo sem dirigir, passaram por uma experiência difícil ou desejam praticar situações específicas.</p>
+
+      <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-asphalt">
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Retomar a direção</li>
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Dirigir no trânsito urbano</li>
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Estacionar com mais segurança</li>
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Dirigir em vias movimentadas</li>
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Conduzir à noite</li>
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Conhecer trajetos da rotina</li>
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Praticar em subidas</li>
+        <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 text-hmyellow shrink-0" aria-hidden="true"><use href="#icon-check"/></svg>Dirigir em vias rurais</li>
+      </ul>
+    </div>
+
+    <div class="reveal bg-ice border border-graylight rounded-2xl p-7 md:p-9">
+      <svg class="w-8 h-8 text-blueMain mb-4" aria-hidden="true"><use href="#icon-compass"/></svg>
+      <p class="text-asphalt mb-4">Cada pessoa avança em um ritmo diferente. O objetivo é desenvolver observação e confiança de forma gradual — sem julgamento.</p>
+      <a href="#" data-wa="main" data-wa-msg="Olá! Já sou habilitado, mas quero realizar aulas para dirigir com mais confiança." class="btn btn-primary w-full">
+        <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Falar sobre aulas para habilitados
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     10. ACOLHIMENTO PARA QUEM TEM RECEIO DE DIRIGIR
+     ========================================================================== -->
+<section id="inseguranca" class="py-16 md:py-24 bg-blueLight" aria-label="Acolhimento para quem tem receio de dirigir">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+    <div class="reveal">
+      <svg class="w-10 h-10 text-blueDeep mx-auto mb-4" aria-hidden="true"><use href="#icon-heart"/></svg>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl mb-4 text-blueDeep">Cada pessoa possui um ritmo diferente para retomar a direção.</h2>
+      <p class="text-blueDeep/90 max-w-2xl mx-auto mb-8">O treinamento começa pela compreensão das dificuldades e avança de maneira gradual, respeitando segurança, limites e necessidades individuais.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-4 text-left mb-8">
+      <div class="reveal bg-white/70 rounded-xl p-5">
+        <p class="font-heading font-semibold text-sm mb-1 text-blueDeep">Escuta e paciência</p>
+        <p class="text-xs text-blueDeep/80">Conversa inicial sobre suas dificuldades, sem pressa.</p>
+      </div>
+      <div class="reveal bg-white/70 rounded-xl p-5">
+        <p class="font-heading font-semibold text-sm mb-1 text-blueDeep">Progressão gradual</p>
+        <p class="text-xs text-blueDeep/80">Rotas conhecidas e situações graduais, com repetição.</p>
+      </div>
+      <div class="reveal bg-white/70 rounded-xl p-5">
+        <p class="font-heading font-semibold text-sm mb-1 text-blueDeep">Feedback e respeito</p>
+        <p class="text-xs text-blueDeep/80">Orientação clara a cada aula, no seu tempo.</p>
+      </div>
+    </div>
+
+    <p class="text-sm text-blueDeep/90 mb-2 font-medium">Aulas para pessoas com insegurança, receio ou experiências difíceis relacionadas à direção.</p>
+    <p class="text-xs text-blueDeep/70 max-w-xl mx-auto mb-8">O treinamento não substitui acompanhamento psicológico. Em casos de sofrimento intenso, o instrutor pode orientar a busca de apoio profissional apropriado.</p>
+
+    <a href="#" data-wa="main" data-wa-msg="Olá! Tenho insegurança ou receio de dirigir e gostaria de conhecer a metodologia da HMHL Treinamentos." class="btn btn-primary">
+      <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Conversar sobre meu ritmo
+    </a>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     11. DIREÇÃO SEGURA
+     ========================================================================== -->
+<section id="direcao-segura" class="py-16 md:py-24 bg-white" aria-label="Direção segura">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-10 reveal">
+      <p class="section-eyebrow mb-2">Direção segura</p>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl">Segurança começa antes de colocar o veículo em movimento.</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="reveal bg-ice rounded-xl p-5"><svg class="w-6 h-6 text-blueMain mb-3" aria-hidden="true"><use href="#icon-shield"/></svg><p class="text-sm font-semibold mb-1">Ajustes do veículo</p><p class="text-xs text-asphalt">Cinto de segurança e capacete sempre.</p></div>
+      <div class="reveal bg-ice rounded-xl p-5"><svg class="w-6 h-6 text-blueMain mb-3" aria-hidden="true"><use href="#icon-target"/></svg><p class="text-sm font-semibold mb-1">Observação</p><p class="text-xs text-asphalt">Atenção constante ao ambiente e à via.</p></div>
+      <div class="reveal bg-ice rounded-xl p-5"><svg class="w-6 h-6 text-blueMain mb-3" aria-hidden="true"><use href="#icon-signpost"/></svg><p class="text-sm font-semibold mb-1">Sinalização</p><p class="text-xs text-asphalt">Respeito à sinalização e à distância segura.</p></div>
+      <div class="reveal bg-ice rounded-xl p-5"><svg class="w-6 h-6 text-blueMain mb-3" aria-hidden="true"><use href="#icon-alert"/></svg><p class="text-sm font-semibold mb-1">Sem celular</p><p class="text-xs text-asphalt">Condução com atenção plena, sem distrações.</p></div>
+    </div>
+    <p class="text-xs text-asphalt/70 mt-6 max-w-2xl reveal">Princípios gerais baseados no Código de Trânsito Brasileiro. Conteúdos legais são revisados periodicamente pelos instrutores.</p>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     12. DIREÇÃO EFICIENTE E ECONÔMICA
+     ========================================================================== -->
+<section id="direcao-economica" class="py-16 md:py-24 bg-ice" aria-label="Direção eficiente e econômica">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-10 reveal">
+      <p class="section-eyebrow !text-hmgreen mb-2">Direção eficiente</p>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl">Conduzir com eficiência também envolve planejamento e suavidade.</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="reveal bg-white rounded-xl p-5 border-l-4" style="border-color:#3E8A65"><svg class="w-6 h-6 text-hmgreen mb-3" aria-hidden="true"><use href="#icon-leaf"/></svg><p class="text-sm font-semibold mb-1">Aceleração progressiva</p><p class="text-xs text-asphalt">Antecipação e uso adequado das marchas.</p></div>
+      <div class="reveal bg-white rounded-xl p-5 border-l-4" style="border-color:#3E8A65"><svg class="w-6 h-6 text-hmgreen mb-3" aria-hidden="true"><use href="#icon-route"/></svg><p class="text-sm font-semibold mb-1">Planejamento do trajeto</p><p class="text-xs text-asphalt">Velocidade compatível, sem acelerações desnecessárias.</p></div>
+      <div class="reveal bg-white rounded-xl p-5 border-l-4" style="border-color:#3E8A65"><svg class="w-6 h-6 text-hmgreen mb-3" aria-hidden="true"><use href="#icon-shield"/></svg><p class="text-sm font-semibold mb-1">Manutenção preventiva</p><p class="text-xs text-asphalt">Cuidados com pneus e condução responsável.</p></div>
+    </div>
+    <p class="text-xs text-asphalt/70 mt-6 max-w-2xl reveal">Não há promessa de economia garantida ou redução específica de combustível. Hábitos de condução eficiente não incluem desligar o veículo em situações inseguras.</p>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     13. INSTRUTORES
+     ========================================================================== -->
+<section id="instrutores" class="py-16 md:py-24 bg-white" aria-label="Instrutores">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-10 reveal">
+      <p class="section-eyebrow mb-2">Instrutores</p>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl mb-3">Orientação de quem conhece a prática e as responsabilidades do trânsito.</h2>
+      <p class="text-asphalt">Helder e Isa oferecem treinamento prático com orientação individualizada, atenção às regras de trânsito e foco nas necessidades de cada aluno.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <article class="reveal border border-graylight rounded-2xl overflow-hidden">
+        <div class="photo-frame frame-wipe !aspect-[4/3]">
+          <span class="photo-frame__label">Fotografia real do instrutor Helder — a inserir após confirmação.</span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-heading font-bold text-lg mb-1">Instrutor Helder</h3>
+          <p class="text-xs font-mono text-asphalt mb-4">Nome completo, credenciamento e categorias: em confirmação</p>
+          <dl class="text-sm text-asphalt space-y-1.5 mb-5">
+            <div class="flex gap-2"><dt class="font-medium text-graphite">Telefone:</dt><dd>(12) 98269-4378</dd></div>
+            <div class="flex gap-2"><dt class="font-medium text-graphite">Credenciamento:</dt><dd>a confirmar</dd></div>
+            <div class="flex gap-2"><dt class="font-medium text-graphite">Categorias ministradas:</dt><dd>a confirmar</dd></div>
+          </dl>
+          <a href="#" data-wa="helder" data-wa-msg="Olá, Helder! Gostaria de receber informações sobre as aulas práticas da HMHL Treinamentos." class="btn btn-whatsapp w-full">
+            <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Falar com Helder
+          </a>
+        </div>
+      </article>
+
+      <article class="reveal border border-graylight rounded-2xl overflow-hidden">
+        <div class="photo-frame frame-wipe !aspect-[4/3]" style="background: linear-gradient(155deg, #176A9A, #202629);">
+          <span class="photo-frame__label">Fotografia real da instrutora Isa — a inserir após confirmação.</span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-heading font-bold text-lg mb-1">Instrutora Isa</h3>
+          <p class="text-xs font-mono text-asphalt mb-4">Nome completo, credenciamento e categorias: em confirmação</p>
+          <dl class="text-sm text-asphalt space-y-1.5 mb-5">
+            <div class="flex gap-2"><dt class="font-medium text-graphite">Telefone:</dt><dd>(12) 98190-6077</dd></div>
+            <div class="flex gap-2"><dt class="font-medium text-graphite">Credenciamento:</dt><dd>a confirmar</dd></div>
+            <div class="flex gap-2"><dt class="font-medium text-graphite">Categorias ministradas:</dt><dd>a confirmar</dd></div>
+          </dl>
+          <a href="#" data-wa="isa" data-wa-msg="Olá, Isa! Gostaria de receber informações sobre as aulas práticas da HMHL Treinamentos." class="btn btn-whatsapp w-full">
+            <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Falar com Isa
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <p class="text-xs text-asphalt/70 mt-6 max-w-2xl reveal">Os instrutores declaram ser credenciados no DETRAN-SP e homologados pelo SENATRAN. O número de credenciamento, validade e forma correta de apresentação da homologação estão em processo de confirmação documental antes da publicação.</p>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     14. COMO FUNCIONA A PRIMEIRA AULA
+     ========================================================================== -->
+<section id="primeira-aula" class="py-16 md:py-24 bg-ice" aria-label="Como funciona a primeira aula">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-10 reveal">
+      <p class="section-eyebrow mb-2">Como funciona a primeira aula</p>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl">Uma rota em seis paradas.</h2>
+    </div>
+
+    <ol class="milestone-line space-y-8">
+      <li class="reveal flex gap-5"><span class="milestone-dot">1</span><div class="pt-1.5"><p class="font-heading font-semibold mb-1">Contato</p><p class="text-sm text-asphalt">O aluno informa o objetivo, a categoria e a disponibilidade.</p></div></li>
+      <li class="reveal flex gap-5"><span class="milestone-dot">2</span><div class="pt-1.5"><p class="font-heading font-semibold mb-1">Conversa</p><p class="text-sm text-asphalt">O instrutor conhece a experiência e as principais dificuldades.</p></div></li>
+      <li class="reveal flex gap-5"><span class="milestone-dot">3</span><div class="pt-1.5"><p class="font-heading font-semibold mb-1">Orientações</p><p class="text-sm text-asphalt">São explicados o funcionamento da aula e os cuidados necessários.</p></div></li>
+      <li class="reveal flex gap-5"><span class="milestone-dot">4</span><div class="pt-1.5"><p class="font-heading font-semibold mb-1">Avaliação prática</p><p class="text-sm text-asphalt">O nível atual é observado durante a atividade orientada.</p></div></li>
+      <li class="reveal flex gap-5"><span class="milestone-dot">5</span><div class="pt-1.5"><p class="font-heading font-semibold mb-1">Planejamento</p><p class="text-sm text-asphalt">As próximas aulas podem ser organizadas conforme as necessidades.</p></div></li>
+      <li class="reveal flex gap-5"><span class="milestone-dot">6</span><div class="pt-1.5"><p class="font-heading font-semibold mb-1">Feedback</p><p class="text-sm text-asphalt">O aluno recebe orientações sobre os pontos praticados.</p></div></li>
+    </ol>
+
+    <p class="text-xs text-asphalt/70 mt-8 reveal">A estrutura pode variar conforme a categoria e o objetivo.</p>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     15. PLANOS E AULAS
+     ========================================================================== -->
+<section id="planos" class="py-16 md:py-24 bg-white" aria-label="Planos e aulas">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-10 reveal">
+      <p class="section-eyebrow mb-2">Planos e aulas</p>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl mb-3">Serviços organizados por categoria e objetivo.</h2>
+      <p class="text-asphalt">Valores, duração, veículo utilizado e formas de pagamento estão em processo de confirmação com a equipe da HMHL. Consulte diretamente pelo WhatsApp — sem taxas ou pacotes fictícios.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="reveal border border-graylight rounded-xl p-5"><svg class="w-6 h-6 text-blueMain mb-3" aria-hidden="true"><use href="#icon-moto"/></svg><p class="font-heading font-semibold text-sm mb-1">Aula avulsa — Categoria A</p><p class="text-xs text-asphalt">Valor e duração: consulte pelo WhatsApp.</p></div>
+      <div class="reveal border border-graylight rounded-xl p-5"><svg class="w-6 h-6 text-blueMain mb-3" aria-hidden="true"><use href="#icon-car"/></svg><p class="font-heading font-semibold text-sm mb-1">Aula avulsa — Categoria B</p><p class="text-xs text-asphalt">Valor e duração: consulte pelo WhatsApp.</p></div>
+      <div class="reveal border border-graylight rounded-xl p-5"><svg class="w-6 h-6 text-blueMain mb-3" aria-hidden="true"><use href="#icon-signpost"/></svg><p class="font-heading font-semibold text-sm mb-1">Pacote para prova prática</p><p class="text-xs text-asphalt">Valor e duração: consulte pelo WhatsApp.</p></div>
+      <div class="reveal border border-graylight rounded-xl p-5"><svg class="w-6 h-6 text-blueMain mb-3" aria-hidden="true"><use href="#icon-check"/></svg><p class="font-heading font-semibold text-sm mb-1">Aulas para habilitados</p><p class="text-xs text-asphalt">Valor e duração: consulte pelo WhatsApp.</p></div>
+      <div class="reveal border border-graylight rounded-xl p-5"><svg class="w-6 h-6 text-blueMain mb-3" aria-hidden="true"><use href="#icon-pin"/></svg><p class="font-heading font-semibold text-sm mb-1">Treinamento urbano e rural</p><p class="text-xs text-asphalt">Valor e duração: consulte pelo WhatsApp.</p></div>
+      <div class="reveal border border-graylight rounded-xl p-5"><svg class="w-6 h-6 text-blueMain mb-3" aria-hidden="true"><use href="#icon-park"/></svg><p class="font-heading font-semibold text-sm mb-1">Prática de baliza</p><p class="text-xs text-asphalt">Valor e duração: consulte pelo WhatsApp.</p></div>
+    </div>
+
+    <a href="#" data-wa="main" data-wa-msg="Olá! Gostaria de consultar os valores e as opções de aulas da HMHL Treinamentos." class="btn btn-primary mt-8">
+      <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Consultar valores pelo WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     16. VEÍCULOS E EQUIPAMENTOS
+     ========================================================================== -->
+<section id="veiculos" class="py-16 md:py-24 bg-ice" aria-label="Veículos e equipamentos">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-10 reveal">
+      <p class="section-eyebrow mb-2">Veículos e equipamentos</p>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl mb-3">Estrutura utilizada nas aulas.</h2>
+      <p class="text-asphalt">Modelos de veículo, sistema de segurança, duplo comando e equipamentos de proteção estão em processo de confirmação. Fotografias reais serão publicadas assim que autorizadas.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="reveal"><div class="photo-frame frame-wipe !aspect-square"><span class="photo-frame__label">Carro utilizado nas aulas</span></div></div>
+      <div class="reveal"><div class="photo-frame frame-wipe !aspect-square" style="background: linear-gradient(155deg, #176A9A, #202629);"><span class="photo-frame__label">Moto utilizada nas aulas</span></div></div>
+      <div class="reveal"><div class="photo-frame frame-wipe !aspect-square" style="background: linear-gradient(155deg, #3E4549, #202629);"><span class="photo-frame__label">Capacetes e equipamentos</span></div></div>
+      <div class="reveal"><div class="photo-frame frame-wipe !aspect-square" style="background: linear-gradient(155deg, #163B59, #3E4549);"><span class="photo-frame__label">Área de treinamento</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     17. LOCAL E ÁREA DE ATENDIMENTO
+     ========================================================================== -->
+<section id="localizacao" class="py-16 md:py-24 bg-white" aria-label="Local e área de atendimento">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-start">
+    <div class="reveal">
+      <p class="section-eyebrow mb-2">Localização</p>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl mb-4">Treinamento em São Sebastião.</h2>
+
+      <div class="border border-graylight rounded-2xl p-6 mb-6">
+        <p class="font-heading font-semibold flex items-center gap-2 mb-3"><svg class="w-5 h-5 text-blueMain" aria-hidden="true"><use href="#icon-pin"/></svg>HMHL Treinamentos</p>
+        <p class="text-sm text-asphalt leading-relaxed">Rua Minas Gerais, 221<br>Centro — São Sebastião – SP<br>CEP 11600-000</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <button type="button" data-copy="Rua Minas Gerais, 221, Centro, São Sebastião - SP, CEP 11600-000" data-copy-label="Endereço" class="btn btn-secondary !min-h-0 !py-2 !px-3 text-xs"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-copy"/></svg> Copiar endereço</button>
+          <button type="button" data-copy="(12) 98190-6077" data-copy-label="Telefone" class="btn btn-secondary !min-h-0 !py-2 !px-3 text-xs"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-copy"/></svg> Copiar telefone</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3 mb-6">
+        <a href="https://www.google.com/maps/search/?api=1&query=Rua+Minas+Gerais%2C+221%2C+Centro%2C+S%C3%A3o+Sebasti%C3%A3o+-+SP%2C+11600-000" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-route"/></svg> Traçar rota
+        </a>
+        <a href="tel:+5512981906077" class="btn btn-secondary"><svg class="w-5 h-5" aria-hidden="true"><use href="#icon-phone"/></svg> Ligar</a>
+        <a href="#" data-wa="main" data-wa-msg="Olá! Gostaria de confirmar informações sobre o local das aulas da HMHL Treinamentos." class="btn btn-whatsapp"><svg class="w-5 h-5" aria-hidden="true"><use href="#icon-whatsapp"/></svg> WhatsApp</a>
+      </div>
+
+      <p class="text-xs text-asphalt/70 max-w-lg">Se as aulas iniciam neste endereço, se existe pista própria e se há atendimento em outras cidades do Litoral Norte são informações em processo de confirmação. Consulte pelo WhatsApp.</p>
+    </div>
+
+    <div class="reveal">
+      <div class="rounded-2xl overflow-hidden border border-graylight aspect-[4/3]">
+        <iframe
+          title="Mapa — Rua Minas Gerais, 221, Centro, São Sebastião - SP"
+          class="w-full h-full"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Rua+Minas+Gerais,+221,+Centro,+S%C3%A3o+Sebasti%C3%A3o+-+SP,+11600-000&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     18. CONTEÚDO EDUCATIVO — GUIA DE DIREÇÃO CONSCIENTE
+     ========================================================================== -->
+<section id="conteudo" class="py-16 md:py-24 bg-graphite text-white" aria-label="Guia de Direção Consciente">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-10 reveal">
+      <p class="section-eyebrow !text-hmyellow mb-2">Conteúdo educativo</p>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl mb-3">Guia de Direção Consciente</h2>
+      <p class="text-graylight">Conteúdos revisados pelos instrutores. Informações legais devem ser conferidas em fontes oficiais atualizadas.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <article class="reveal border border-white/15 rounded-xl p-5"><svg class="w-5 h-5 text-hmyellow mb-3" aria-hidden="true"><use href="#icon-book"/></svg><p class="font-heading font-semibold text-sm">Como funciona uma aula prática</p></article>
+      <article class="reveal border border-white/15 rounded-xl p-5"><svg class="w-5 h-5 text-hmyellow mb-3" aria-hidden="true"><use href="#icon-book"/></svg><p class="font-heading font-semibold text-sm">Diferenças entre Categoria A e B</p></article>
+      <article class="reveal border border-white/15 rounded-xl p-5"><svg class="w-5 h-5 text-hmyellow mb-3" aria-hidden="true"><use href="#icon-book"/></svg><p class="font-heading font-semibold text-sm">Como se preparar para a prova prática</p></article>
+      <article class="reveal border border-white/15 rounded-xl p-5"><svg class="w-5 h-5 text-hmyellow mb-3" aria-hidden="true"><use href="#icon-book"/></svg><p class="font-heading font-semibold text-sm">Erros comuns durante a avaliação</p></article>
+      <article class="reveal border border-white/15 rounded-xl p-5"><svg class="w-5 h-5 text-hmyellow mb-3" aria-hidden="true"><use href="#icon-book"/></svg><p class="font-heading font-semibold text-sm">Direção segura em São Sebastião</p></article>
+      <article class="reveal border border-white/15 rounded-xl p-5"><svg class="w-5 h-5 text-hmyellow mb-3" aria-hidden="true"><use href="#icon-book"/></svg><p class="font-heading font-semibold text-sm">Como retomar a direção após muito tempo</p></article>
+      <article class="reveal border border-white/15 rounded-xl p-5"><svg class="w-5 h-5 text-hmyellow mb-3" aria-hidden="true"><use href="#icon-book"/></svg><p class="font-heading font-semibold text-sm">Cuidados ao dirigir em dias de chuva</p></article>
+      <article class="reveal border border-white/15 rounded-xl p-5"><svg class="w-5 h-5 text-hmyellow mb-3" aria-hidden="true"><use href="#icon-book"/></svg><p class="font-heading font-semibold text-sm">Segurança para motociclistas</p></article>
+      <article class="reveal border border-white/15 rounded-xl p-5"><svg class="w-5 h-5 text-hmyellow mb-3" aria-hidden="true"><use href="#icon-book"/></svg><p class="font-heading font-semibold text-sm">Celular e direção</p></article>
+    </div>
+    <p class="text-xs text-graylight/70 mt-6 reveal">Central de conteúdo em preparação — os artigos completos serão publicados progressivamente.</p>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     19. INSTAGRAM
+     ========================================================================== -->
+<section id="instagram" class="py-16 md:py-24 bg-white" aria-label="Instagram">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center reveal">
+    <svg class="w-9 h-9 text-blueMain mx-auto mb-4" aria-hidden="true"><use href="#icon-instagram"/></svg>
+    <h2 class="font-heading font-bold text-2xl sm:text-3xl mb-3">Acompanhe a HMHL nas redes.</h2>
+    <p class="text-asphalt mb-6">Veja conteúdos sobre direção, preparação para prova, segurança no trânsito e rotina das aulas.</p>
+    <a href="#" class="btn btn-primary" aria-label="Seguir a HMHL Treinamentos no Instagram — link a confirmar">
+      <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-instagram"/></svg> Seguir no Instagram
+    </a>
+    <p class="text-xs text-asphalt/60 mt-3">Perfil a confirmar com a equipe da HMHL.</p>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     20. AVALIAÇÕES
+     ========================================================================== -->
+<section id="avaliacoes" class="py-16 md:py-24 bg-ice" aria-label="Avaliações">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center reveal">
+    <svg class="w-9 h-9 text-hmyellow mx-auto mb-4" aria-hidden="true"><use href="#icon-star"/></svg>
+    <h2 class="font-heading font-bold text-2xl sm:text-3xl mb-3">Já fez aula com a HMHL?</h2>
+    <p class="text-asphalt mb-6">Sua avaliação ajuda outras pessoas a conhecerem o trabalho dos instrutores.</p>
+    <a href="https://www.google.com/maps/search/?api=1&query=Rua+Minas+Gerais%2C+221%2C+Centro%2C+S%C3%A3o+Sebasti%C3%A3o+-+SP%2C+11600-000" target="_blank" rel="noopener noreferrer" class="btn btn-yellow">
+      <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-star"/></svg> Avaliar no Google
+    </a>
+    <p class="text-xs text-asphalt/60 mt-3">Link direto para avaliação a confirmar com o Perfil da Empresa no Google.</p>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     21. PERGUNTAS FREQUENTES
+     ========================================================================== -->
+<section id="faq" class="py-16 md:py-24 bg-white" aria-label="Perguntas frequentes">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-10 reveal">
+      <p class="section-eyebrow mb-2">Perguntas frequentes</p>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl">Placas de orientação rápida.</h2>
+    </div>
+
+    <div class="space-y-8">
+      <div>
+        <h3 class="font-heading font-semibold text-sm uppercase tracking-wide text-blueMain mb-3">Primeira habilitação</h3>
+        <div class="space-y-3">
+          <details class="faq-item reveal"><summary><span>A HMHL realiza o processo completo da habilitação?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">A HMHL oferece treinamento complementar. Entre em contato com a HMHL para receber informações atualizadas sobre o formato de atuação.</div></details>
+          <details class="faq-item reveal"><summary><span>As aulas são oficiais ou complementares?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">São aulas de treinamento complementar. Entre em contato com a HMHL para receber informações atualizadas.</div></details>
+          <details class="faq-item reveal"><summary><span>É necessário estar matriculado em um CFC?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Entre em contato com a HMHL para receber informações atualizadas sobre os requisitos.</div></details>
+          <details class="faq-item reveal"><summary><span>A HMHL registra aulas no sistema do DETRAN?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Entre em contato com a HMHL para receber informações atualizadas.</div></details>
+          <details class="faq-item reveal"><summary><span>Quais documentos são necessários?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Entre em contato com a HMHL para receber a lista de documentos atualizada.</div></details>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-heading font-semibold text-sm uppercase tracking-wide text-blueMain mb-3">Categoria A</h3>
+        <div class="space-y-3">
+          <details class="faq-item reveal"><summary><span>Qual moto é utilizada?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Entre em contato com a HMHL para receber informações atualizadas sobre o modelo e a cilindrada.</div></details>
+          <details class="faq-item reveal"><summary><span>Preciso levar capacete?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Entre em contato com a HMHL para confirmar se o capacete é fornecido ou deve ser próprio.</div></details>
+          <details class="faq-item reveal"><summary><span>Onde acontecem as aulas?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Entre em contato com a HMHL para confirmar o local de início das aulas.</div></details>
+          <details class="faq-item reveal"><summary><span>É possível treinar para a prova?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Sim, há treinamento voltado à preparação para a avaliação prática. O treinamento não garante aprovação.</div></details>
+          <details class="faq-item reveal"><summary><span>Pessoas já habilitadas podem realizar aulas?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Sim, há aulas voltadas para pessoas habilitadas que desejam mais confiança na condução da moto.</div></details>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-heading font-semibold text-sm uppercase tracking-wide text-blueMain mb-3">Categoria B</h3>
+        <div class="space-y-3">
+          <details class="faq-item reveal"><summary><span>Qual carro é utilizado?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Entre em contato com a HMHL para receber informações atualizadas sobre o modelo do veículo.</div></details>
+          <details class="faq-item reveal"><summary><span>O veículo possui duplo comando?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Entre em contato com a HMHL para confirmar essa informação.</div></details>
+          <details class="faq-item reveal"><summary><span>As aulas são em carro manual ou automático?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Entre em contato com a HMHL para confirmar essa informação.</div></details>
+          <details class="faq-item reveal"><summary><span>Posso utilizar meu próprio veículo?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Entre em contato com a HMHL para confirmar essa possibilidade.</div></details>
+          <details class="faq-item reveal"><summary><span>É possível praticar baliza?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Sim, a prática de baliza pode fazer parte do treinamento conforme o objetivo do aluno.</div></details>
+          <details class="faq-item reveal"><summary><span>Há aulas em trânsito urbano?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Sim, a condução urbana faz parte do treinamento de condução para a vida real.</div></details>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-heading font-semibold text-sm uppercase tracking-wide text-blueMain mb-3">Pessoas habilitadas</h3>
+        <div class="space-y-3">
+          <details class="faq-item reveal"><summary><span>Posso fazer aula mesmo tendo CNH?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Sim, as aulas para habilitados são voltadas exatamente para esse público.</div></details>
+          <details class="faq-item reveal"><summary><span>Atende pessoas que não dirigem há muitos anos?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Sim, esse é um dos objetivos mais comuns entre os alunos habilitados.</div></details>
+          <details class="faq-item reveal"><summary><span>As aulas podem acontecer em trajetos da rotina?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Entre em contato com a HMHL para confirmar essa possibilidade conforme sua necessidade.</div></details>
+          <details class="faq-item reveal"><summary><span>É possível praticar estacionamento?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Sim, o estacionamento pode ser incluído conforme o seu objetivo.</div></details>
+          <details class="faq-item reveal"><summary><span>O atendimento ajuda quem tem insegurança?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Sim, há um acolhimento específico para quem sente receio ou insegurança ao dirigir.</div></details>
+          <details class="faq-item reveal"><summary><span>Existe acompanhamento psicológico?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Não. O treinamento não substitui acompanhamento psicológico. Em casos de sofrimento intenso, o instrutor pode orientar a busca de apoio profissional apropriado.</div></details>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-heading font-semibold text-sm uppercase tracking-wide text-blueMain mb-3">Agendamento</h3>
+        <div class="space-y-3">
+          <details class="faq-item reveal"><summary><span>Quais são os horários?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Aulas realizadas com horário agendado. Consulte a disponibilidade pelo WhatsApp.</div></details>
+          <details class="faq-item reveal"><summary><span>Existem aulas noturnas?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Entre em contato com a HMHL para receber informações atualizadas.</div></details>
+          <details class="faq-item reveal"><summary><span>Qual é a duração de cada aula?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Entre em contato com a HMHL para receber informações atualizadas.</div></details>
+          <details class="faq-item reveal"><summary><span>Quais são os valores?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Entre em contato com a HMHL para receber informações atualizadas.</div></details>
+          <details class="faq-item reveal"><summary><span>Existem pacotes?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Entre em contato com a HMHL para receber informações atualizadas.</div></details>
+          <details class="faq-item reveal"><summary><span>Quais formas de pagamento são aceitas?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Entre em contato com a HMHL para receber informações atualizadas.</div></details>
+          <details class="faq-item reveal"><summary><span>Como funciona o cancelamento?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Entre em contato com a HMHL para receber informações atualizadas.</div></details>
+          <details class="faq-item reveal"><summary><span>Onde começa a aula?</span><span class="faq-icon"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron"/></svg></span></summary><div class="faq-body">Entre em contato com a HMHL para receber informações atualizadas.</div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     22. FORMULÁRIO DE CONTATO
+     ========================================================================== -->
+<section id="contato" class="py-16 md:py-24 bg-blueDeep text-white" aria-label="Formulário de contato">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-10 reveal">
+      <p class="section-eyebrow !text-hmyellow mb-2">Agendar</p>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl mb-3">Conte seu objetivo — a gente monta o próximo trecho.</h2>
+      <p class="text-blueLight">Preencha os campos abaixo. Ao enviar, sua mensagem é aberta diretamente no WhatsApp, formatada para o instrutor.</p>
+    </div>
+
+    <form id="contactForm" class="reveal bg-white text-graphite rounded-2xl p-6 md:p-9 space-y-5" novalidate>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label for="nome" class="block text-sm font-medium mb-1.5">Nome *</label>
+          <input type="text" id="nome" name="nome" required autocomplete="name" class="w-full rounded-lg border border-graylight px-4 py-3 text-sm focus:border-blueMain focus:ring-1 focus:ring-blueMain outline-none">
+        </div>
+        <div>
+          <label for="whatsapp" class="block text-sm font-medium mb-1.5">WhatsApp *</label>
+          <input type="tel" id="whatsapp" name="whatsapp" required autocomplete="tel" placeholder="(12) 90000-0000" class="w-full rounded-lg border border-graylight px-4 py-3 text-sm focus:border-blueMain focus:ring-1 focus:ring-blueMain outline-none">
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label for="categoria" class="block text-sm font-medium mb-1.5">Categoria *</label>
+          <select id="categoria" name="categoria" required class="w-full rounded-lg border border-graylight px-4 py-3 text-sm focus:border-blueMain focus:ring-1 focus:ring-blueMain outline-none">
+            <option value="">Selecione</option>
+            <option value="Categoria A — moto">Categoria A — moto</option>
+            <option value="Categoria B — carro">Categoria B — carro</option>
+            <option value="Ainda não sei">Ainda não sei</option>
+          </select>
+        </div>
+        <div>
+          <label for="situacao" class="block text-sm font-medium mb-1.5">Situação atual *</label>
+          <select id="situacao" name="situacao" required class="w-full rounded-lg border border-graylight px-4 py-3 text-sm focus:border-blueMain focus:ring-1 focus:ring-blueMain outline-none">
+            <option value="">Selecione</option>
+            <option>Primeira habilitação</option>
+            <option>Preparação para prova</option>
+            <option>Já sou habilitado</option>
+            <option>Estou há muito tempo sem dirigir</option>
+            <option>Tenho insegurança</option>
+            <option>Quero melhorar minha condução</option>
+            <option>Outro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label for="objetivo" class="block text-sm font-medium mb-1.5">Objetivo *</label>
+          <select id="objetivo" name="objetivo" required class="w-full rounded-lg border border-graylight px-4 py-3 text-sm focus:border-blueMain focus:ring-1 focus:ring-blueMain outline-none">
+            <option value="">Selecione</option>
+            <option>Prova prática</option>
+            <option>Direção urbana</option>
+            <option>Direção rural</option>
+            <option>Estacionamento</option>
+            <option>Baliza</option>
+            <option>Controle de moto</option>
+            <option>Direção econômica</option>
+            <option>Retomar confiança</option>
+            <option>Outro objetivo</option>
+          </select>
+        </div>
+        <div>
+          <label for="periodo" class="block text-sm font-medium mb-1.5">Melhor período</label>
+          <select id="periodo" name="periodo" class="w-full rounded-lg border border-graylight px-4 py-3 text-sm focus:border-blueMain focus:ring-1 focus:ring-blueMain outline-none">
+            <option value="">Sem preferência</option>
+            <option>Manhã</option>
+            <option>Tarde</option>
+            <option>Noite</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <span class="block text-sm font-medium mb-1.5">Instrutor de preferência</span>
+        <div class="flex flex-wrap gap-4 text-sm">
+          <label class="flex items-center gap-2"><input type="radio" name="instrutor" value="Helder" class="accent-blueMain"> Helder</label>
+          <label class="flex items-center gap-2"><input type="radio" name="instrutor" value="Isa" class="accent-blueMain"> Isa</label>
+          <label class="flex items-center gap-2"><input type="radio" name="instrutor" value="Sem preferência" class="accent-blueMain" checked> Sem preferência</label>
+        </div>
+      </div>
+
+      <div>
+        <label for="mensagem" class="block text-sm font-medium mb-1.5">Mensagem (opcional)</label>
+        <textarea id="mensagem" name="mensagem" rows="3" class="w-full rounded-lg border border-graylight px-4 py-3 text-sm focus:border-blueMain focus:ring-1 focus:ring-blueMain outline-none"></textarea>
+      </div>
+
+      <p class="text-xs bg-ice text-asphalt rounded-lg p-3 flex gap-2"><svg class="w-4 h-4 mt-0.5 shrink-0 text-blueMain" aria-hidden="true"><use href="#icon-alert"/></svg>Não envie documentos pessoais, CPF, RG, número da CNH ou dados bancários por este formulário.</p>
+
+      <div class="flex items-start gap-2.5">
+        <input type="checkbox" id="privacidade" name="privacidade" required class="mt-1 accent-blueMain">
+        <label for="privacidade" class="text-sm">Li e aceito a <a href="privacidade.html" class="underline text-blueMain">Política de Privacidade</a>. *</label>
+      </div>
+
+      <button type="submit" class="btn btn-whatsapp w-full sm:w-auto">
+        <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Enviar via WhatsApp
+      </button>
+
+      <p id="formConfirm" hidden tabindex="-1" role="status" class="text-sm text-hmgreen font-medium flex items-center gap-2"><svg class="w-4 h-4" aria-hidden="true"><use href="#icon-check"/></svg>Sua mensagem foi aberta no WhatsApp. É só enviar por lá para concluir o contato.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     23. CHAMADA FINAL — ROTATÓRIA
+     ========================================================================== -->
+<section id="rota-final" class="relative road-surface text-white py-16 md:py-24 overflow-hidden" aria-label="Chamada final">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+    <div class="reveal mb-10">
+      <div class="w-20 h-20 rounded-full border-4 border-hmyellow mx-auto flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-hmyellow" aria-hidden="true"><use href="#icon-compass"/></svg>
+      </div>
+      <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl mb-4">Seu próximo caminho pode começar com uma aula orientada.</h2>
+      <p class="text-graylight max-w-xl mx-auto">Entre em contato com a HMHL Treinamentos e consulte os horários para aulas de carro ou moto em São Sebastião.</p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-3 mb-8 reveal">
+      <a href="#" data-wa="main" data-wa-msg="Olá! Gostaria de agendar uma aula com a HMHL Treinamentos." class="btn btn-yellow">
+        <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Agendar pelo WhatsApp
+      </a>
+      <a href="#" data-wa="helder" data-wa-msg="Olá, Helder! Gostaria de agendar uma aula com a HMHL Treinamentos." class="btn btn-secondary !bg-transparent !border-white/40 !text-white hover:!bg-white/10">
+        Falar com Helder
+      </a>
+      <a href="#" data-wa="isa" data-wa-msg="Olá, Isa! Gostaria de agendar uma aula com a HMHL Treinamentos." class="btn btn-secondary !bg-transparent !border-white/40 !text-white hover:!bg-white/10">
+        Falar com Isa
+      </a>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-6 text-sm text-graylight font-mono reveal">
+      <span>Helder — (12) 98269-4378</span>
+      <span>Isa — (12) 98190-6077</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ==========================================================================
+     24. RODAPÉ
+     ========================================================================== -->
+<footer class="bg-graphite text-graylight pt-14 pb-28 md:pb-14">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-white/10 text-white font-heading font-bold border border-hmyellow/50">H</span>
+          <span class="font-heading font-bold text-white">HMHL Treinamentos</span>
+        </div>
+        <p class="text-sm">Aulas práticas de carro e moto — Categoria A e Categoria B, em São Sebastião.</p>
+      </div>
+
+      <div>
+        <p class="font-heading font-semibold text-white text-sm mb-3">Instrutores</p>
+        <ul class="text-sm space-y-2">
+          <li>Helder — <a href="tel:+5512982694378" class="hover:text-white">(12) 98269-4378</a></li>
+          <li>Isa — <a href="tel:+5512981906077" class="hover:text-white">(12) 98190-6077</a></li>
+          <li><a href="#" data-wa="main" data-wa-msg="Olá! Gostaria de receber informações sobre as aulas práticas da HMHL Treinamentos." class="hover:text-white underline">WhatsApp principal</a></li>
+          <li><a href="#" class="hover:text-white underline">Instagram (link a confirmar)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-heading font-semibold text-white text-sm mb-3">Localização</p>
+        <p class="text-sm mb-2">Rua Minas Gerais, 221<br>Centro — São Sebastião – SP<br>CEP 11600-000</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Rua+Minas+Gerais%2C+221%2C+Centro%2C+S%C3%A3o+Sebasti%C3%A3o+-+SP%2C+11600-000" target="_blank" rel="noopener noreferrer" class="text-sm underline hover:text-white">Ver no Google Maps</a>
+        <p class="text-sm mt-3">Horários: aulas realizadas com horário agendado. Consulte a disponibilidade pelo WhatsApp.</p>
+      </div>
+
+      <div>
+        <p class="font-heading font-semibold text-white text-sm mb-3">Institucional</p>
+        <ul class="text-sm space-y-2">
+          <li><a href="privacidade.html" class="hover:text-white underline">Política de Privacidade</a></li>
+          <li><a href="cookies.html" class="hover:text-white underline">Política de Cookies</a></li>
+          <li><a href="termos.html" class="hover:text-white underline">Termos de Uso</a></li>
+          <li>Credenciamentos: em processo de confirmação documental</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 pt-6 space-y-2 text-xs text-graylight/70">
+      <p>As aulas e treinamentos não representam garantia de aprovação na avaliação prática do DETRAN.</p>
+      <p>O aluno deve cumprir todos os requisitos legais aplicáveis à sua situação e categoria.</p>
+      <p>A HMHL oferece treinamento complementar e não substitui as etapas obrigatórias realizadas por um Centro de Formação de Condutores (CFC) autorizado.</p>
+      <p class="pt-3">&copy; <span id="currentYear"></span> HMHL Treinamentos. Todos os direitos reservados. Desenvolvimento: HMHL Treinamentos — Rota da Confiança.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Barra inferior mobile -->
+<nav class="mobile-bar" aria-label="Ações rápidas">
+  <a href="#" data-wa="main" data-wa-msg="Olá! Gostaria de receber informações sobre as aulas práticas da HMHL Treinamentos e consultar os horários disponíveis." class="is-whatsapp">
+    <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-whatsapp"/></svg> WhatsApp
+  </a>
+  <a href="tel:+5512981906077">
+    <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-phone"/></svg> Ligar
+  </a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Rua+Minas+Gerais%2C+221%2C+Centro%2C+S%C3%A3o+Sebasti%C3%A3o+-+SP%2C+11600-000" target="_blank" rel="noopener noreferrer">
+    <svg class="w-5 h-5" aria-hidden="true"><use href="#icon-route"/></svg> Rota
+  </a>
+</nav>
+
+<script src="js/main.js"></script>
 </body>
 </html>
