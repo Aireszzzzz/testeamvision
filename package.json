@@ -1,0 +1,24 @@
+{
+  "name": "testeamvision",
+  "version": "1.0.0",
+  "description": "Site institucional premium, responsivo e acessível para a **HMHL Treinamentos**, empresa de treinamento prático de direção (categorias A e B) em São Sebastião — SP.",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i css/tailwind-input.css -o css/tailwind.css --minify",
+    "watch:css": "tailwindcss -i css/tailwind-input.css -o css/tailwind.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aireszzzzz/testeamvision.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Aireszzzzz/testeamvision/issues"
+  },
+  "homepage": "https://github.com/Aireszzzzz/testeamvision#readme",
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}
