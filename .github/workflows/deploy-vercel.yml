@@ -2,6 +2,14 @@ name: Deploy to Vercel
 
 # Site estático (HTML/CSS/JS puro) — não há build, só publicação.
 #
+# IMPORTANTE: este repositório é compartilhado por vários projetos de
+# clientes diferentes em branches separadas. `main` está atualmente
+# ocupada por outro site (HMHL Treinamentos), então o deploy de
+# produção deste projeto (Dr. João Lucas Aquino Rangel) é feito a
+# partir da própria branch do projeto, não de `main`. Não altere o
+# gatilho abaixo para `main` sem antes confirmar que não vai substituir
+# o site de outro cliente.
+#
 # Requer o secret VERCEL_TOKEN no repositório:
 #   Settings → Secrets and variables → Actions → New repository secret
 #   Nome: VERCEL_TOKEN
@@ -13,8 +21,7 @@ name: Deploy to Vercel
 
 on:
   push:
-    branches: [main]
-  pull_request:
+    branches: [claude/dr-joao-lucas-website-0lxhyv]
   workflow_dispatch:
 
 jobs:
@@ -24,14 +31,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Deploy preview (pull request)
-        if: github.event_name == 'pull_request'
-        run: npx vercel@latest deploy --token="$VERCEL_TOKEN" --yes
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-
-      - name: Deploy to production (main)
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      - name: Deploy to production
         run: npx vercel@latest deploy --token="$VERCEL_TOKEN" --yes --prod
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

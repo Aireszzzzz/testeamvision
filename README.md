@@ -124,25 +124,32 @@ Vercel a cada push, via `.github/workflows/deploy-vercel.yml`
 Como é site estático, não há build — o próprio Vercel CLI publica os
 arquivos diretamente.
 
+> **Atenção:** este repositório é compartilhado por vários projetos de
+> clientes diferentes, cada um em sua própria branch. A branch `main`
+> está atualmente ocupada pelo site de outro cliente (HMHL Treinamentos).
+> Por isso, o deploy deste projeto (Dr. João Lucas Aquino Rangel) é
+> disparado por push na própria branch `claude/dr-joao-lucas-website-0lxhyv`,
+> **não** em `main`. Se algum dia este site for promovido a `main`
+> (ex.: repositório dedicado só para ele), ajuste o gatilho em
+> `.github/workflows/deploy-vercel.yml`.
+
 **Passo único de configuração** (feito uma vez pelo dono do repositório):
 
 1. Gere um token em [vercel.com/account/tokens](https://vercel.com/account/tokens)
 2. No GitHub, vá em **Settings → Secrets and variables → Actions →
    New repository secret**
 3. Nome: `VERCEL_TOKEN` · Valor: o token gerado no passo 1
-4. Pronto. A partir daí:
-   - Todo push para `main` publica em **produção**
-   - Todo Pull Request gera um **deploy de preview** (comentário
-     automático do bot da Vercel com o link)
-   - É possível disparar manualmente pela aba **Actions** do GitHub
-     (workflow "Deploy to Vercel" → Run workflow)
+4. Pronto. A partir daí, todo push na branch `claude/dr-joao-lucas-website-0lxhyv`
+   publica em produção. Também é possível disparar manualmente pela aba
+   **Actions** do GitHub (workflow "Deploy to Vercel" → Run workflow).
 
 Na primeira execução o Vercel CLI cria o projeto automaticamente — não
 é necessário configurar `VERCEL_ORG_ID` nem `VERCEL_PROJECT_ID` à mão.
 
 Alternativa sem GitHub Actions: importar o repositório diretamente pelo
 [dashboard da Vercel](https://vercel.com/new) (Add New → Project →
-selecionar `aireszzzzz/testeamvision`). Nesse caso a Vercel usa sua
+selecionar `aireszzzzz/testeamvision` → escolher a branch
+`claude/dr-joao-lucas-website-0lxhyv`). Nesse caso a Vercel usa sua
 própria integração nativa com o GitHub, sem depender do workflow acima.
 
 ## Regras de conteúdo seguidas neste projeto
