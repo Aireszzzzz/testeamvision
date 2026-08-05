@@ -1,684 +1,996 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <!-- ============================================================
-       A&M VISION — Site institucional premium
-       Stack: HTML5 · Tailwind (Play CDN) · JS puro · GSAP
-       ============================================================ -->
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0A0A0A" />
+<!-- ================================================================
+     Dr. João Lucas Aquino Rangel — Reumatologia | Canas, SP
+     Conceito autoral: "Sinais em Conexão"
+     Stack: HTML5 semântico + CSS custom (sem frameworks) + JS puro
+     Dados a confirmar antes da publicação estão marcados com
+     "[ ... A CONFIRMAR ]" — ver README.md para o checklist completo.
+     ================================================================ -->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#294437" />
 
-  <!-- ===================== SEO BÁSICO ===================== -->
-  <title>A&M Vision — Produção Audiovisual, Drone, Social Media e Sites</title>
-  <meta name="description"
-        content="A&M Vision cria vídeos, sites e estratégias digitais que geram resultados reais. Produção audiovisual, filmagens com drone, gestão de redes sociais e desenvolvimento de sites." />
-  <meta name="keywords"
-        content="produção audiovisual, filmagem com drone, gestão de redes sociais, criação de sites, marketing digital, A&M Vision" />
-  <meta name="author" content="A&M Vision" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://amvision.com.br/" />
+<!-- ===================== SEO ===================== -->
+<title>Dr. João Lucas Aquino Rangel | Reumatologista em Canas</title>
+<meta name="description" content="Consulta de Reumatologia com o Dr. João Lucas Aquino Rangel na Clínica La Vita e Bella, em Canas. Atendimento para adultos com avaliação de doenças reumáticas, autoimunes, inflamatórias e dores articulares." />
+<meta name="keywords" content="reumatologista em Canas, médico reumatologista em Canas, consulta de reumatologia em Canas, tratamento para artrite em Canas, tratamento para artrose em Canas, médico para fibromialgia em Canas, avaliação de osteoporose em Canas, tratamento para gota em Canas, reumatologista Vale do Paraíba" />
+<meta name="author" content="Dr. João Lucas Aquino Rangel" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://www.drjoaolucasrangel.com.br/" />
 
-  <!-- ===================== OPEN GRAPH ===================== -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="A&M Vision" />
-  <meta property="og:title" content="A&M Vision — A imagem da sua empresa merece ser inesquecível." />
-  <meta property="og:description"
-        content="Criamos vídeos, sites e estratégias digitais que geram resultados reais." />
-  <meta property="og:image" content="assets/images/logo_amvision.jpeg" />
-  <meta property="og:url" content="https://amvision.com.br/" />
-  <meta property="og:locale" content="pt_BR" />
+<!-- ===================== OPEN GRAPH ===================== -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Dr. João Lucas Aquino Rangel — Reumatologia" />
+<meta property="og:title" content="Dr. João Lucas Aquino Rangel | Reumatologista em Canas" />
+<meta property="og:description" content="Reumatologia para avaliação e acompanhamento de doenças autoimunes, inflamatórias e condições que afetam articulações, ossos, músculos e atividades cotidianas. Atendimento na Clínica La Vita e Bella, em Canas." />
+<meta property="og:image" content="assets/images/compartilhamento.png" />
+<meta property="og:url" content="https://www.drjoaolucasrangel.com.br/" />
+<meta property="og:locale" content="pt_BR" />
 
-  <!-- ===================== TWITTER CARD ===================== -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="A&M Vision — A imagem da sua empresa merece ser inesquecível." />
-  <meta name="twitter:description"
-        content="Criamos vídeos, sites e estratégias digitais que geram resultados reais." />
-  <meta name="twitter:image" content="assets/images/logo_amvision.jpeg" />
+<!-- ===================== TWITTER CARD ===================== -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Dr. João Lucas Aquino Rangel | Reumatologista em Canas" />
+<meta name="twitter:description" content="Reumatologia com investigação, clareza e acompanhamento individualizado. Clínica La Vita e Bella, Canas – SP." />
+<meta name="twitter:image" content="assets/images/compartilhamento.png" />
 
-  <!-- ===================== FAVICON ===================== -->
-  <link rel="icon" type="image/jpeg" href="assets/images/logo_amvision.jpeg" />
-  <link rel="apple-touch-icon" href="assets/images/logo_amvision.jpeg" />
+<!-- ===================== FAVICON ===================== -->
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
 
-  <!-- ===================== FONTES ===================== -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
-    rel="stylesheet" />
+<!-- ===================== FONTES ===================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <!-- ===================== TAILWIND (Play CDN) ===================== -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    // Configuração de tema — tokens da marca A&M Vision
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink:      '#0A0A0A', // fundo base
-            surface:  '#0F0F11', // superfície
-            elevated: '#141417', // card elevado
-            muted:    '#8A8A93', // texto secundário
-            neon: {
-              DEFAULT: '#6366F1', // indigo
-              violet:  '#8B5CF6', // violeta
-              glow:    '#818CF8', // brilho
-              cyan:    '#22D3EE', // realce frio
-            },
-          },
-          fontFamily: {
-            display: ['Sora', 'system-ui', 'sans-serif'],
-            body:    ['Inter', 'system-ui', 'sans-serif'],
-            serif:   ['"Instrument Serif"', 'Georgia', 'serif'],
-          },
-          maxWidth: { content: '1200px' },
-        },
-      },
-    };
-  </script>
+<link rel="stylesheet" href="css/style.css" />
 
-  <!-- ===================== ESTILO CUSTOMIZADO ===================== -->
-  <link rel="stylesheet" href="css/style.css" />
+<!-- ===================== DADOS ESTRUTURADOS ===================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Physician",
+  "name": "Dr. João Lucas Aquino Rangel",
+  "medicalSpecialty": "Rheumatology",
+  "description": "Médico com atuação informada em Reumatologia, atendimento voltado para adultos em Canas, São Paulo.",
+  "identifier": [
+    { "@type": "PropertyValue", "name": "CRM", "value": "[CRM-SP A CONFIRMAR]" },
+    { "@type": "PropertyValue", "name": "RQE", "value": "[RQE EM REUMATOLOGIA A CONFIRMAR]" }
+  ],
+  "telephone": "+55-12-92000-6171",
+  "url": "https://www.drjoaolucasrangel.com.br/",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Nossa Senhora Auxiliadora, 431 B, Bairro São João",
+    "addressLocality": "Canas",
+    "addressRegion": "SP",
+    "addressCountry": "BR"
+  },
+  "worksFor": {
+    "@type": "MedicalClinic",
+    "name": "Clínica La Vita e Bella",
+    "telephone": "+55-12-92000-6171",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Nossa Senhora Auxiliadora, 431 B, Bairro São João",
+      "addressLocality": "Canas",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    }
+  }
+}
+</script>
 </head>
+<body>
+<a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 
-<body class="bg-ink text-white font-body antialiased selection:bg-neon/30 selection:text-white">
+<!-- ============================================================
+     ÍCONES (sprite oculto, reutilizado via <use>)
+     ============================================================ -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+  </symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+  </symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+  </symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+  </symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="6 9 12 15 18 9"/>
+  </symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+  </symbol>
+</svg>
 
-  <!-- Grão de filme (assinatura visual) -->
-  <div class="film-grain" aria-hidden="true"></div>
-  <!-- Refletor que segue o cursor -->
-  <div class="spotlight" aria-hidden="true"></div>
-
-  <!-- Link de acessibilidade -->
-  <a href="#inicio" class="skip-link">Pular para o conteúdo</a>
-
-  <!-- ============================================================
-       NAVBAR
-       ============================================================ -->
-  <header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-500">
-    <nav class="mx-auto flex max-w-content items-center justify-between px-6 py-5 lg:px-8"
-         aria-label="Navegação principal">
-
-      <!-- Logo -->
-      <a href="#inicio" class="group flex items-center gap-3" aria-label="A&M Vision — Início">
-        <img src="assets/images/logo_amvision.jpeg" alt="Logo A&M Vision"
-             class="h-9 w-9 rounded-lg object-cover ring-1 ring-white/10 transition group-hover:ring-neon/40" />
-        <span class="font-display text-lg font-600 tracking-tight">
-          A&amp;M <span class="text-muted font-400">Vision</span>
-        </span>
-      </a>
-
-      <!-- Links desktop -->
-      <ul class="hidden items-center gap-8 lg:flex">
-        <li><a href="#sobre" class="nav-link">Sobre</a></li>
-        <li><a href="#servicos" class="nav-link">Serviços</a></li>
-        <li><a href="#diferenciais" class="nav-link">Diferenciais</a></li>
-        <li><a href="#portfolio" class="nav-link">Portfólio</a></li>
-        <li><a href="#processo" class="nav-link">Processo</a></li>
-        <li><a href="#depoimentos" class="nav-link">Depoimentos</a></li>
-      </ul>
-
-      <!-- CTA + botão mobile -->
-      <div class="flex items-center gap-3">
-        <a href="#contato" data-whatsapp
-           class="btn-primary hidden sm:inline-flex">
-          <span>Orçamento</span>
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-
-        <button id="menuToggle" class="menu-toggle lg:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Menu mobile (overlay glass) -->
-  <div id="mobileMenu" class="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
-    <ul class="flex flex-col gap-2">
-      <li><a href="#sobre" class="mobile-link">Sobre</a></li>
-      <li><a href="#servicos" class="mobile-link">Serviços</a></li>
-      <li><a href="#diferenciais" class="mobile-link">Diferenciais</a></li>
-      <li><a href="#portfolio" class="mobile-link">Portfólio</a></li>
-      <li><a href="#processo" class="mobile-link">Processo</a></li>
-      <li><a href="#depoimentos" class="mobile-link">Depoimentos</a></li>
-    </ul>
-    <a href="#contato" data-whatsapp class="btn-primary mt-8 w-full justify-center">
-      Falar no WhatsApp
+<!-- ============================================================
+     CABEÇALHO — MENU DE CONEXÕES
+     ============================================================ -->
+<header class="site-header">
+  <div class="container nav-row">
+    <a class="brand" href="#inicio" aria-label="Página inicial — Dr. João Lucas Aquino Rangel">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="10" cy="12" r="3" fill="var(--verde)"/>
+        <circle cx="30" cy="10" r="2.4" fill="var(--verde-salvia)"/>
+        <circle cx="28" cy="29" r="3.2" fill="var(--verde-profundo)"/>
+        <circle cx="9" cy="28" r="2.2" fill="var(--verde-salvia)"/>
+        <path d="M10 12L28 29M10 12L30 10M10 12L9 28M28 29L30 10" stroke="var(--bege-profundo)" stroke-width="1.2"/>
+      </svg>
+      <span class="brand-text">
+        Dr. João Lucas Aquino Rangel
+        <small>Reumatologia · Canas, SP</small>
+      </span>
     </a>
+
+    <nav class="nav-primary" aria-label="Navegação principal">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#inicio" aria-current="page"><span class="node"></span>Início<span class="wire"></span></a></li>
+        <li><a class="nav-link" href="#reumatologia"><span class="node"></span>Reumatologia<span class="wire"></span></a></li>
+        <li><a class="nav-link" href="#sobre"><span class="node"></span>Dr. João Lucas<span class="wire"></span></a></li>
+        <li><a class="nav-link" href="#condicoes"><span class="node"></span>Condições<span class="wire"></span></a></li>
+        <li><a class="nav-link" href="#consulta"><span class="node"></span>Consulta<span class="wire"></span></a></li>
+        <li><a class="nav-link" href="#clinica"><span class="node"></span>Clínica<span class="wire"></span></a></li>
+        <li><a class="nav-link" href="#localizacao"><span class="node"></span>Localização<span class="wire"></span></a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-quick">
+      <a class="btn btn-primary btn-sm" href="#agendar">Agendar</a>
+    </div>
+
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
+      <svg width="20" height="20" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
   </div>
+</header>
 
-  <main>
-    <!-- ============================================================
-         HERO
-         ============================================================ -->
-    <section id="inicio" class="hero relative flex min-h-[100svh] items-center overflow-hidden">
-      <!-- Fundo ambiente animado (canvas) + fallback em gradiente -->
-      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+<!-- Menu mobile — rede vertical -->
+<div class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav-top">
+    <span class="brand" style="font-size:.95rem;">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="width:28px;height:28px;">
+        <circle cx="10" cy="12" r="3" fill="var(--verde)"/><circle cx="30" cy="10" r="2.4" fill="var(--verde-salvia)"/>
+        <circle cx="28" cy="29" r="3.2" fill="var(--verde-profundo)"/><circle cx="9" cy="28" r="2.2" fill="var(--verde-salvia)"/>
+        <path d="M10 12L28 29M10 12L30 10M10 12L9 28M28 29L30 10" stroke="var(--bege-profundo)" stroke-width="1.2"/>
+      </svg>
+      Menu
+    </span>
+    <button class="mobile-nav-close" aria-label="Fechar menu">
+      <svg width="18" height="18" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+  <ul class="mobile-nav-list">
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#reumatologia">Reumatologia</a></li>
+    <li><a href="#sobre">Dr. João Lucas</a></li>
+    <li><a href="#condicoes">Condições</a></li>
+    <li><a href="#consulta">Consulta</a></li>
+    <li><a href="#clinica">Clínica</a></li>
+    <li><a href="#localizacao">Localização</a></li>
+    <li><a href="#agendar">Agendar</a></li>
+  </ul>
+  <div class="mobile-nav-actions">
+    <a class="btn btn-whatsapp" data-wa="" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-whatsapp"/></svg>Falar pelo WhatsApp</a>
+    <a class="btn btn-secondary" data-tel href="tel:"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>Ligar</a>
+    <a class="btn btn-secondary" data-route href="#" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-pin"/></svg>Traçar rota</a>
+  </div>
+  <p class="mobile-nav-meta">Clínica La Vita e Bella<br />Rua Nossa Senhora Auxiliadora, 431 B — Bairro São João, Canas – SP</p>
+</div>
 
-      <!--
-        VÍDEO OPCIONAL: para usar um vídeo em tela cheia, coloque
-        assets/videos/hero.mp4 e descomente o bloco abaixo. O fundo
-        animado continua como fallback caso o vídeo não carregue.
-
-        <video class="hero-video" autoplay muted loop playsinline
-               poster="assets/images/logo_amvision.jpeg">
-          <source src="assets/videos/hero.mp4" type="video/mp4" />
-        </video>
-      -->
-
-      <div class="hero-overlay" aria-hidden="true"></div>
-
-      <!-- Cantoneiras de visor de câmera (assinatura) -->
-      <span class="viewfinder vf-tl" aria-hidden="true"></span>
-      <span class="viewfinder vf-tr" aria-hidden="true"></span>
-      <span class="viewfinder vf-bl" aria-hidden="true"></span>
-      <span class="viewfinder vf-br" aria-hidden="true"></span>
-
-      <div class="relative z-10 mx-auto w-full max-w-content px-6 lg:px-8">
-        <div class="max-w-4xl">
-          <p class="hero-eyebrow" data-anim="hero">
-            <span class="rec-dot"></span>
-            Produção Audiovisual · Marketing · Web
-            <span class="timecode" data-timecode>00:00:00</span>
-          </p>
-
-          <h1 class="hero-title font-display" data-anim="hero">
-            <span class="block">A imagem da sua empresa</span>
-            <span class="block">merece ser
-              <span class="serif-accent">inesquecível.</span>
-            </span>
-          </h1>
-
-          <p class="hero-sub" data-anim="hero">
-            Criamos vídeos, sites e estratégias digitais que geram
-            <span class="text-white">resultados reais</span> para empresas, eventos e marcas.
-          </p>
-
-          <div class="hero-actions" data-anim="hero">
-            <a href="#contato" data-whatsapp class="btn-primary btn-lg magnetic">
-              <span>Solicitar orçamento</span>
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a href="#portfolio" class="btn-ghost btn-lg">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-              <span>Ver projetos</span>
-            </a>
-          </div>
-
-          <!-- Prova social rápida -->
-          <div class="hero-stats" data-anim="hero">
-            <div><strong class="counter" data-target="500" data-suffix="+">0</strong><span>projetos entregues</span></div>
-            <div class="stat-divider" aria-hidden="true"></div>
-            <div><strong class="counter" data-target="8" data-suffix=" anos">0</strong><span>de estrada</span></div>
-            <div class="stat-divider" aria-hidden="true"></div>
-            <div><strong>4</strong><span>frentes criativas</span></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Indicador de scroll -->
-      <a href="#sobre" class="scroll-cue" aria-label="Rolar para baixo">
-        <span class="scroll-cue-track"><span class="scroll-cue-dot"></span></span>
-      </a>
-    </section>
-
-    <!-- ============================================================
-         SOBRE
-         ============================================================ -->
-    <section id="sobre" class="section">
-      <div class="mx-auto max-w-content px-6 lg:px-8">
-        <div class="grid gap-16 lg:grid-cols-12">
-          <!-- Texto -->
-          <div class="lg:col-span-7">
-            <p class="eyebrow" data-reveal>Quem somos</p>
-            <h2 class="section-title" data-reveal>
-              Marcas que as pessoas <span class="serif-accent">lembram.</span>
-            </h2>
-            <p class="section-lead" data-reveal>
-              A A&amp;M Vision é uma produtora e agência criativa que fortalece marcas com
-              imagem de alto padrão. Unimos <strong class="text-white">produção audiovisual</strong>,
-              <strong class="text-white">marketing digital</strong>,
-              <strong class="text-white">desenvolvimento de sites</strong> e
-              <strong class="text-white">conteúdo para redes sociais</strong> em uma única
-              operação — do roteiro ao resultado.
-            </p>
-            <p class="mt-5 text-muted" data-reveal>
-              Trabalhamos lado a lado com empresas, eventos e marcas que querem se comunicar
-              com clareza, personalidade e consistência. Cada projeto começa com estratégia e
-              termina com uma entrega que o seu público não esquece.
-            </p>
-
-            <!-- Missão · Visão · Valores -->
-            <div class="mt-12 grid gap-4 sm:grid-cols-3" data-reveal>
-              <article class="glass-card p-6">
-                <h3 class="mvv-title">Missão</h3>
-                <p class="mvv-text">Transformar a imagem de cada cliente em um ativo que gera confiança e vendas.</p>
-              </article>
-              <article class="glass-card p-6">
-                <h3 class="mvv-title">Visão</h3>
-                <p class="mvv-text">Ser referência em produção criativa de alto padrão no litoral e em todo o Brasil.</p>
-              </article>
-              <article class="glass-card p-6">
-                <h3 class="mvv-title">Valores</h3>
-                <p class="mvv-text">Excelência, transparência, prazos honrados e obsessão por resultado.</p>
-              </article>
-            </div>
-          </div>
-
-          <!-- Painel lateral com números -->
-          <div class="lg:col-span-5" data-reveal>
-            <div class="about-panel">
-              <span class="viewfinder vf-tl" aria-hidden="true"></span>
-              <span class="viewfinder vf-br" aria-hidden="true"></span>
-
-              <img src="assets/images/logo_amvision.jpeg" alt="Monograma A&M Vision"
-                   class="about-logo" loading="lazy" />
-
-              <div class="about-metrics">
-                <div><strong class="counter" data-target="500" data-suffix="+">0</strong><span>projetos</span></div>
-                <div><strong class="counter" data-target="98" data-suffix="%">0</strong><span>clientes satisfeitos</span></div>
-                <div><strong class="counter" data-target="120" data-suffix="+">0</strong><span>marcas atendidas</span></div>
-                <div><strong class="counter" data-target="8" data-suffix=" anos">0</strong><span>de experiência</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SERVIÇOS
-         ============================================================ -->
-    <section id="servicos" class="section">
-      <div class="mx-auto max-w-content px-6 lg:px-8">
-        <header class="section-head">
-          <p class="eyebrow" data-reveal>O que fazemos</p>
-          <h2 class="section-title" data-reveal>Quatro frentes, <span class="serif-accent">uma visão.</span></h2>
-          <p class="section-lead mx-auto" data-reveal>
-            Estúdio completo para dar à sua marca uma presença profissional em vídeo, no ar, nas redes e na web.
-          </p>
-        </header>
-
-        <div class="mt-16 grid gap-6 md:grid-cols-2">
-          <!-- Card 1 -->
-          <article class="service-card tilt" data-reveal>
-            <div class="service-icon">🎥</div>
-            <h3 class="service-title">Produção Audiovisual</h3>
-            <p class="service-desc">Vídeos que contam a história da sua marca com direção, cor e áudio de cinema.</p>
-            <ul class="service-list">
-              <li>Vídeo institucional</li>
-              <li>Comercial &amp; publicidade</li>
-              <li>Cobertura de eventos</li>
-            </ul>
-            <span class="service-index" aria-hidden="true">01</span>
-          </article>
-
-          <!-- Card 2 -->
-          <article class="service-card tilt" data-reveal>
-            <div class="service-icon">🚁</div>
-            <h3 class="service-title">Filmagens com Drone</h3>
-            <p class="service-desc">Imagens aéreas em alta resolução que dão escala e impacto a qualquer projeto.</p>
-            <ul class="service-list">
-              <li>Turismo &amp; paisagens</li>
-              <li>Construção &amp; obras</li>
-              <li>Imóveis &amp; empreendimentos</li>
-            </ul>
-            <span class="service-index" aria-hidden="true">02</span>
-          </article>
-
-          <!-- Card 3 -->
-          <article class="service-card tilt" data-reveal>
-            <div class="service-icon">📱</div>
-            <h3 class="service-title">Gestão de Redes Sociais</h3>
-            <p class="service-desc">Planejamento, conteúdo e design pensados para crescer com constância.</p>
-            <ul class="service-list">
-              <li>Planejamento de conteúdo</li>
-              <li>Design &amp; identidade visual</li>
-              <li>Crescimento &amp; engajamento</li>
-            </ul>
-            <span class="service-index" aria-hidden="true">03</span>
-          </article>
-
-          <!-- Card 4 -->
-          <article class="service-card tilt" data-reveal>
-            <div class="service-icon">💻</div>
-            <h3 class="service-title">Desenvolvimento de Sites</h3>
-            <p class="service-desc">Sites rápidos, responsivos e otimizados para transformar visitas em clientes.</p>
-            <ul class="service-list">
-              <li>Landing pages de conversão</li>
-              <li>Sites institucionais responsivos</li>
-              <li>Otimização SEO</li>
-            </ul>
-            <span class="service-index" aria-hidden="true">04</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         DIFERENCIAIS
-         ============================================================ -->
-    <section id="diferenciais" class="section">
-      <div class="mx-auto max-w-content px-6 lg:px-8">
-        <header class="section-head">
-          <p class="eyebrow" data-reveal>Por que a A&amp;M</p>
-          <h2 class="section-title" data-reveal>O padrão está nos <span class="serif-accent">detalhes.</span></h2>
-        </header>
-
-        <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- Cada diferencial -->
-          <div class="feature-card" data-reveal>
-            <span class="feature-check">✓</span>
-            <div><h3 class="feature-title">Atendimento personalizado</h3>
-            <p class="feature-text">Você fala direto com quem cria. Sem ruído, sem terceirização.</p></div>
-          </div>
-          <div class="feature-card" data-reveal>
-            <span class="feature-check">✓</span>
-            <div><h3 class="feature-title">Alta qualidade</h3>
-            <p class="feature-text">Acabamento de estúdio em cada frame, post e página.</p></div>
-          </div>
-          <div class="feature-card" data-reveal>
-            <span class="feature-check">✓</span>
-            <div><h3 class="feature-title">Equipamentos profissionais</h3>
-            <p class="feature-text">Câmeras, drones e áudio de nível broadcast.</p></div>
-          </div>
-          <div class="feature-card" data-reveal>
-            <span class="feature-check">✓</span>
-            <div><h3 class="feature-title">Entrega rápida</h3>
-            <p class="feature-text">Cronograma claro e prazos que a gente cumpre.</p></div>
-          </div>
-          <div class="feature-card" data-reveal>
-            <span class="feature-check">✓</span>
-            <div><h3 class="feature-title">Estratégia de marketing</h3>
-            <p class="feature-text">Beleza com propósito: tudo pensado para converter.</p></div>
-          </div>
-          <div class="feature-card" data-reveal>
-            <span class="feature-check">✓</span>
-            <div><h3 class="feature-title">Foco em resultados</h3>
-            <p class="feature-text">Métricas de verdade: alcance, leads e vendas.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         PORTFÓLIO
-         ============================================================ -->
-    <section id="portfolio" class="section">
-      <div class="mx-auto max-w-content px-6 lg:px-8">
-        <header class="section-head-row">
-          <div>
-            <p class="eyebrow" data-reveal>Trabalhos</p>
-            <h2 class="section-title" data-reveal>Portfólio <span class="serif-accent">selecionado.</span></h2>
-          </div>
-          <!-- Filtros -->
-          <div class="portfolio-filters" data-reveal role="tablist" aria-label="Filtrar projetos">
-            <button class="filter-btn is-active" data-filter="all">Todos</button>
-            <button class="filter-btn" data-filter="video">Vídeo</button>
-            <button class="filter-btn" data-filter="drone">Drone</button>
-            <button class="filter-btn" data-filter="social">Social</button>
-            <button class="filter-btn" data-filter="web">Web</button>
-          </div>
-        </header>
-
-        <!-- Galeria (pôsteres cinematográficos gerados em CSS) -->
-        <div id="portfolioGrid" class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-
-          <a href="#contato" data-whatsapp class="poster theme-1" data-category="drone" data-reveal aria-label="Projeto Costa Norte — Drone">
-            <span class="poster-tc" aria-hidden="true">TAKE 01</span>
-            <span class="poster-cat">Drone · Aéreas</span>
-            <div class="poster-body"><h3 class="poster-title">Costa Norte</h3><p class="poster-meta">Turismo &amp; paisagem</p></div>
-            <span class="poster-arrow" aria-hidden="true">↗</span>
-          </a>
-
-          <a href="https://www.instagram.com/reel/DaxuunSuebN/" target="_blank" rel="noopener noreferrer" class="poster theme-2" data-category="video" data-reveal aria-label="Assistir reel Fundadora no Instagram">
-            <span class="poster-tc" aria-hidden="true">TAKE 02</span>
-            <span class="poster-cat">Audiovisual · Instagram Reels</span>
-            <div class="poster-body"><h3 class="poster-title">Fundadora</h3><p class="poster-meta">Vídeo de marca — ver no Instagram</p></div>
-            <span class="poster-arrow" aria-hidden="true">↗</span>
-          </a>
-
-          <a href="#contato" data-whatsapp class="poster theme-3" data-category="social" data-reveal aria-label="Projeto Marévora — Social Media">
-            <span class="poster-tc" aria-hidden="true">TAKE 03</span>
-            <span class="poster-cat">Redes Sociais</span>
-            <div class="poster-body"><h3 class="poster-title">Marévora</h3><p class="poster-meta">Gestão &amp; conteúdo</p></div>
-            <span class="poster-arrow" aria-hidden="true">↗</span>
-          </a>
-
-          <a href="#contato" data-whatsapp class="poster theme-4" data-category="web" data-reveal aria-label="Projeto Studio Lumen — Website">
-            <span class="poster-tc" aria-hidden="true">TAKE 04</span>
-            <span class="poster-cat">Web · Institucional</span>
-            <div class="poster-body"><h3 class="poster-title">Studio Lumen</h3><p class="poster-meta">Site responsivo</p></div>
-            <span class="poster-arrow" aria-hidden="true">↗</span>
-          </a>
-
-          <a href="https://www.instagram.com/reel/Da8SGt6uerH/" target="_blank" rel="noopener noreferrer" class="poster theme-5" data-category="video" data-reveal aria-label="Assistir reel Réveillon Vista no Instagram">
-            <span class="poster-tc" aria-hidden="true">TAKE 05</span>
-            <span class="poster-cat">Audiovisual · Instagram Reels</span>
-            <div class="poster-body"><h3 class="poster-title">Réveillon Vista</h3><p class="poster-meta">Cobertura completa — ver no Instagram</p></div>
-            <span class="poster-arrow" aria-hidden="true">↗</span>
-          </a>
-
-          <a href="#contato" data-whatsapp class="poster theme-6" data-category="drone" data-reveal aria-label="Projeto Alto Verde — Imóveis">
-            <span class="poster-tc" aria-hidden="true">TAKE 06</span>
-            <span class="poster-cat">Drone · Imóveis</span>
-            <div class="poster-body"><h3 class="poster-title">Alto Verde</h3><p class="poster-meta">Empreendimento</p></div>
-            <span class="poster-arrow" aria-hidden="true">↗</span>
-          </a>
-
-          <a href="https://www.instagram.com/reel/Da-p3vxOGmb/" target="_blank" rel="noopener noreferrer" class="poster theme-1" data-category="video" data-reveal aria-label="Assistir reel no Instagram da A&M Vision">
-            <span class="poster-tc" aria-hidden="true">TAKE 07</span>
-            <span class="poster-cat">Audiovisual · Instagram Reels</span>
-            <div class="poster-body"><h3 class="poster-title">Direto do Instagram</h3><p class="poster-meta">@amvision.br — ver reel</p></div>
-            <span class="poster-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-
-        <p class="mt-10 text-center text-sm text-muted" data-reveal>
-          Quer ver mais? <a href="#contato" data-whatsapp class="link-underline">Peça nosso portfólio completo</a>.
-        </p>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         PROCESSO DE TRABALHO
-         ============================================================ -->
-    <section id="processo" class="section">
-      <div class="mx-auto max-w-content px-6 lg:px-8">
-        <header class="section-head">
-          <p class="eyebrow" data-reveal>Como trabalhamos</p>
-          <h2 class="section-title" data-reveal>Do briefing à <span class="serif-accent">entrega.</span></h2>
-          <p class="section-lead mx-auto" data-reveal>
-            Um processo transparente, em seis passos, para você saber exatamente onde seu projeto está.
-          </p>
-        </header>
-
-        <ol class="timeline mt-16">
-          <li class="timeline-item" data-reveal>
-            <span class="timeline-node">01</span>
-            <div class="timeline-content">
-              <h3 class="timeline-title">Briefing</h3>
-              <p class="timeline-text">Escutamos sua marca, seus objetivos e seu público para alinhar expectativas.</p>
-            </div>
-          </li>
-          <li class="timeline-item" data-reveal>
-            <span class="timeline-node">02</span>
-            <div class="timeline-content">
-              <h3 class="timeline-title">Planejamento</h3>
-              <p class="timeline-text">Roteiro, cronograma e estratégia. Cada detalhe pensado antes de gravar.</p>
-            </div>
-          </li>
-          <li class="timeline-item" data-reveal>
-            <span class="timeline-node">03</span>
-            <div class="timeline-content">
-              <h3 class="timeline-title">Produção</h3>
-              <p class="timeline-text">Câmeras, drones e equipe em campo capturando o melhor da sua marca.</p>
-            </div>
-          </li>
-          <li class="timeline-item" data-reveal>
-            <span class="timeline-node">04</span>
-            <div class="timeline-content">
-              <h3 class="timeline-title">Edição</h3>
-              <p class="timeline-text">Montagem, correção de cor, trilha e acabamento com padrão de estúdio.</p>
-            </div>
-          </li>
-          <li class="timeline-item" data-reveal>
-            <span class="timeline-node">05</span>
-            <div class="timeline-content">
-              <h3 class="timeline-title">Entrega</h3>
-              <p class="timeline-text">Arquivos otimizados para cada canal, no formato certo e no prazo.</p>
-            </div>
-          </li>
-          <li class="timeline-item" data-reveal>
-            <span class="timeline-node">06</span>
-            <div class="timeline-content">
-              <h3 class="timeline-title">Suporte</h3>
-              <p class="timeline-text">Acompanhamento pós-entrega para garantir que tudo performe de verdade.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         DEPOIMENTOS
-         ============================================================ -->
-    <section id="depoimentos" class="section">
-      <div class="mx-auto max-w-content px-6 lg:px-8">
-        <header class="section-head">
-          <p class="eyebrow" data-reveal>Depoimentos</p>
-          <h2 class="section-title" data-reveal>Quem confia, <span class="serif-accent">recomenda.</span></h2>
-        </header>
-      </div>
-
-      <!-- Marquee suave (2 trilhas) -->
-      <div class="marquee mt-16" data-reveal>
-        <div class="marquee-track">
-          <!-- Trilha (duplicada via JS para loop contínuo) -->
-          <figure class="testimonial">
-            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
-            <blockquote>“A A&amp;M Vision entregou um vídeo institucional que elevou totalmente a percepção da nossa marca. Profissionalismo do primeiro contato à entrega.”</blockquote>
-            <figcaption><span class="t-name">Marina Alcântara</span><span class="t-role">CEO · Alcântara Joias</span></figcaption>
-          </figure>
-          <figure class="testimonial">
-            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
-            <blockquote>“As imagens de drone do nosso empreendimento aceleraram as vendas. Ficou com cara de campanha de cinema.”</blockquote>
-            <figcaption><span class="t-name">Rafael Nogueira</span><span class="t-role">Diretor · Construtora Verde Mar</span></figcaption>
-          </figure>
-          <figure class="testimonial">
-            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
-            <blockquote>“Assumiram nossas redes e em três meses dobramos o alcance. Conteúdo lindo e estratégico, na medida certa.”</blockquote>
-            <figcaption><span class="t-name">Juliana Prado</span><span class="t-role">Sócia · Restaurante Maré Alta</span></figcaption>
-          </figure>
-          <figure class="testimonial">
-            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
-            <blockquote>“O site novo é rápido, elegante e converte. Recebemos mais orçamentos na primeira semana do que no ano anterior.”</blockquote>
-            <figcaption><span class="t-name">Eduardo Lima</span><span class="t-role">Fundador · Studio Lumen</span></figcaption>
-          </figure>
-          <figure class="testimonial">
-            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
-            <blockquote>“Cobriram nosso evento do início ao fim com um cuidado impressionante. O resultado emocionou toda a equipe.”</blockquote>
-            <figcaption><span class="t-name">Carla Bianchi</span><span class="t-role">Produtora · Vista Eventos</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         CTA
-         ============================================================ -->
-    <section id="contato" class="section">
-      <div class="mx-auto max-w-content px-6 lg:px-8">
-        <div class="cta-panel" data-reveal>
-          <span class="viewfinder vf-tl" aria-hidden="true"></span>
-          <span class="viewfinder vf-tr" aria-hidden="true"></span>
-          <span class="viewfinder vf-bl" aria-hidden="true"></span>
-          <span class="viewfinder vf-br" aria-hidden="true"></span>
-
-          <p class="eyebrow">Vamos começar</p>
-          <h2 class="cta-title font-display">
-            Vamos transformar <span class="serif-accent">sua marca?</span>
-          </h2>
-          <p class="cta-text">
-            Conte sua ideia. Respondemos rápido, sem compromisso, com um plano feito
-            sob medida para os seus objetivos.
-          </p>
-          <a href="#" data-whatsapp class="btn-whatsapp magnetic">
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-            </svg>
-            <span>Falar no WhatsApp agora</span>
-          </a>
-          <p class="cta-note">Resposta em minutos, de segunda a sábado.</p>
-        </div>
-      </div>
-    </section>
-  </main>
+<main id="conteudo-principal">
 
   <!-- ============================================================
-       RODAPÉ
+       1. ABERTURA — PRIMEIROS SINAIS
        ============================================================ -->
-  <footer class="footer">
-    <div class="mx-auto max-w-content px-6 lg:px-8">
-      <div class="grid gap-12 pb-14 md:grid-cols-12">
-        <!-- Marca -->
-        <div class="md:col-span-5">
-          <a href="#inicio" class="flex items-center gap-3">
-            <img src="assets/images/logo_amvision.jpeg" alt="Logo A&M Vision"
-                 class="h-10 w-10 rounded-lg object-cover ring-1 ring-white/10" loading="lazy" />
-            <span class="font-display text-lg font-600">A&amp;M <span class="text-muted font-400">Vision</span></span>
-          </a>
-          <p class="mt-5 max-w-sm text-sm leading-relaxed text-muted">
-            Produção audiovisual, drone, redes sociais e sites. Damos à sua marca uma
-            imagem de alto padrão — do roteiro ao resultado.
-          </p>
-        </div>
-
-        <!-- Navegação -->
-        <nav class="md:col-span-3" aria-label="Rodapé — navegação">
-          <h3 class="footer-h">Navegação</h3>
-          <ul class="footer-links">
-            <li><a href="#sobre">Sobre</a></li>
-            <li><a href="#servicos">Serviços</a></li>
-            <li><a href="#portfolio">Portfólio</a></li>
-            <li><a href="#processo">Processo</a></li>
-            <li><a href="#depoimentos">Depoimentos</a></li>
-          </ul>
-        </nav>
-
-        <!-- Contato / redes -->
-        <div class="md:col-span-4">
-          <h3 class="footer-h">Contato</h3>
-          <ul class="footer-links">
-            <li><a href="https://www.instagram.com/amvision.br" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a href="#" data-whatsapp>WhatsApp — (12) 99260-1435</a></li>
-            <li><a href="#" data-whatsapp="secondary">WhatsApp — (12) 99187-0606</a></li>
-            <li><a href="mailto:contato@amvision.com.br">contato@amvision.com.br</a></li>
-          </ul>
-          <a href="#contato" data-whatsapp class="btn-primary mt-6 inline-flex">
-            <span>Solicitar orçamento</span>
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
+  <section class="hero" id="inicio" aria-label="Abertura">
+    <div class="hero-network" data-network-decor aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <p class="hero-id">
+        <span>Dr. João Lucas Aquino Rangel</span>
+        <span>Médico Reumatologista</span>
+        <span>Atendimento para adultos</span>
+        <span>Canas – SP</span>
+      </p>
+      <p class="hero-id" style="font-size:.76rem;">
+        <span>CRM: <span data-field="crm"></span></span>
+        <span>RQE: <span data-field="rqe"></span></span>
+      </p>
+      <h1>Compreender as conexões ajuda a organizar o cuidado.</h1>
+      <p class="hero-lede">Reumatologia para avaliação e acompanhamento de doenças autoimunes, inflamatórias e condições que afetam articulações, ossos, músculos e atividades cotidianas.</p>
+      <div class="btn-row" style="justify-content:center;">
+        <a class="btn btn-primary" href="#agendar">Agendar uma consulta</a>
+        <a class="btn btn-secondary" href="#consulta">Conhecer o atendimento</a>
+        <a class="btn btn-whatsapp" data-wa="" target="_blank" rel="noopener">
+          <svg width="18" height="18" aria-hidden="true"><use href="#i-whatsapp"/></svg>Falar pelo WhatsApp
+        </a>
       </div>
+      <p class="hero-clinic">
+        <strong>Clínica La Vita e Bella</strong><br />
+        Rua Nossa Senhora Auxiliadora, 431 B — Bairro São João, Canas.
+      </p>
+    </div>
+  </section>
 
-      <div class="footer-bottom">
-        <p>© <span id="year">2026</span> A&amp;M Vision. Todos os direitos reservados.</p>
-        <p class="text-muted">Feito com precisão e visão.</p>
+  <!-- ============================================================
+       3. MANIFESTO
+       ============================================================ -->
+  <section class="section bg-branco manifesto" aria-label="Manifesto">
+    <div class="container manifesto-inner reveal">
+      <p class="eyebrow">Sinais em conexão</p>
+      <h2>Uma dor isolada nem sempre explica todo o contexto.</h2>
+      <p>A avaliação reumatológica pode reunir sintomas, histórico, exames, medicamentos, movimento, sono e impacto nas atividades para compreender melhor cada situação.</p>
+      <div class="manifesto-words reveal-stagger">
+        <span>Escuta</span><span>Histórico</span><span>Investigação</span><span>Contexto</span><span>Orientação</span><span>Acompanhamento</span>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <!-- Botão voltar ao topo -->
-  <button id="backToTop" class="back-to-top" aria-label="Voltar ao topo">
-    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </button>
+  <!-- ============================================================
+       4. O QUE MOTIVOU SUA PROCURA?
+       ============================================================ -->
+  <section class="section bg-marfim" id="motivo" aria-labelledby="motivo-titulo">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Um ponto de partida, não um diagnóstico</p>
+        <h2 id="motivo-titulo">Qual sinal levou você a buscar uma avaliação?</h2>
+        <p class="lede">Escolha a opção mais próxima da sua situação. Isso apenas organiza a conversa — a avaliação de verdade acontece na consulta.</p>
+      </div>
 
-  <!-- ===================== SCRIPTS ===================== -->
-  <!-- GSAP + ScrollTrigger (animações) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <!-- Lógica do site -->
-  <script src="js/main.js" defer></script>
+      <div class="motive-grid" data-motive-grid role="group" aria-label="Motivos de procura">
+        <button class="motive-btn" data-motive="dor" aria-pressed="false"><span class="node"></span>Tenho dores nas articulações</button>
+        <button class="motive-btn" data-motive="rigidez" aria-pressed="false"><span class="node"></span>Percebo rigidez ao acordar</button>
+        <button class="motive-btn" data-motive="inchaco" aria-pressed="false"><span class="node"></span>Tenho inchaço em alguma articulação</button>
+        <button class="motive-btn" data-motive="muscular" aria-pressed="false"><span class="node"></span>Sinto dores musculares frequentes</button>
+        <button class="motive-btn" data-motive="movimento" aria-pressed="false"><span class="node"></span>Tenho dificuldade para realizar movimentos</button>
+        <button class="motive-btn" data-motive="exames" aria-pressed="false"><span class="node"></span>Recebi exames alterados</button>
+        <button class="motive-btn" data-motive="diagnostico" aria-pressed="false"><span class="node"></span>Tenho uma doença reumática diagnosticada</button>
+        <button class="motive-btn" data-motive="revisar" aria-pressed="false"><span class="node"></span>Quero revisar meu tratamento</button>
+        <button class="motive-btn" data-motive="crises" aria-pressed="false"><span class="node"></span>Tenho crises recorrentes de dor</button>
+        <button class="motive-btn" data-motive="ossea" aria-pressed="false"><span class="node"></span>Quero avaliar minha saúde óssea</button>
+        <button class="motive-btn" data-motive="familiar" aria-pressed="false"><span class="node"></span>Preciso de acompanhamento para um familiar</button>
+        <button class="motive-btn" data-motive="segunda" aria-pressed="false"><span class="node"></span>Busco uma segunda avaliação</button>
+        <button class="motive-btn" data-motive="livre" aria-pressed="false"><span class="node"></span>Prefiro explicar diretamente durante a consulta</button>
+      </div>
+
+      <div class="motive-panel" data-motive-panel aria-live="polite">
+        <p class="eyebrow">Sobre esse sinal</p>
+        <h3 data-motive-title>&nbsp;</h3>
+        <p data-motive-text>&nbsp;</p>
+        <p class="motive-disclaimer">Diferentes condições podem apresentar sinais semelhantes. Este site não realiza diagnóstico — a avaliação depende de consulta médica.</p>
+        <a class="btn btn-whatsapp" data-motive-cta target="_blank" rel="noopener">
+          <svg width="18" height="18" aria-hidden="true"><use href="#i-whatsapp"/></svg>Continuar pelo WhatsApp
+        </a>
+      </div>
+      <p class="motive-note">Esta ferramenta não diagnostica, não classifica gravidade e não substitui uma consulta médica.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5. SOBRE O DR. JOÃO LUCAS
+       ============================================================ -->
+  <section class="section bg-branco" id="sobre" aria-labelledby="sobre-titulo">
+    <div class="container">
+      <div class="about-layout">
+        <div class="about-photo reveal" role="img" aria-label="Espaço reservado para retrato profissional do Dr. João Lucas Aquino Rangel">
+          <span class="placeholder-label">Retrato profissional<br />do Dr. João Lucas<br /><em>(fotografia real a inserir)</em></span>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">Dr. João Lucas</p>
+          <h2 id="sobre-titulo">Um médico que organiza sinais para compreender cada situação.</h2>
+          <div class="points-grid" style="margin-top:2rem;">
+            <div class="point-card">
+              <h4>Profissional</h4>
+              <ul>
+                <li>Dr. João Lucas Aquino Rangel</li>
+                <li>Médico</li>
+                <li>Reumatologista</li>
+                <li>CRM: <span data-field="crm"></span></li>
+                <li>RQE: <span data-field="rqe"></span></li>
+                <li>Atendimento de adultos</li>
+              </ul>
+            </div>
+            <div class="point-card">
+              <h4>Formação</h4>
+              <ul>
+                <li>Clínica Médica pela PUC-Campinas</li>
+                <li>Reumatologia pela PUC-Campinas</li>
+                <li>Outras formações: [A CONFIRMAR]</li>
+                <li>Sociedades médicas: [A CONFIRMAR]</li>
+              </ul>
+            </div>
+            <div class="point-card">
+              <h4>Atendimento</h4>
+              <ul>
+                <li>Canas e região</li>
+                <li>Clínica La Vita e Bella</li>
+                <li>Atendimento presencial</li>
+                <li>Telemedicina: [A CONFIRMAR]</li>
+              </ul>
+            </div>
+            <div class="point-card">
+              <h4>Atuação</h4>
+              <ul>
+                <li>Doenças autoimunes</li>
+                <li>Doenças inflamatórias</li>
+                <li>Dores no aparelho locomotor</li>
+                <li>Saúde óssea</li>
+                <li>Manejo da dor</li>
+              </ul>
+            </div>
+          </div>
+          <div class="about-text">
+            <p>O Dr. João Lucas Aquino Rangel é médico reumatologista, com formação informada em Clínica Médica e Reumatologia pela PUC-Campinas.</p>
+            <p>Realiza atendimento voltado para adultos em Canas, com avaliação e acompanhamento de doenças autoimunes, inflamatórias e condições que afetam articulações, músculos, ossos e atividades cotidianas.</p>
+            <p>Seu atendimento busca reunir sintomas, histórico, exames, tratamentos anteriores e necessidades individuais para organizar os próximos passos com clareza.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       6. O QUE É REUMATOLOGIA?
+       ============================================================ -->
+  <section class="section bg-marfim" id="reumatologia" aria-labelledby="reumato-titulo">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Reumatologia</p>
+        <h2 id="reumato-titulo">Reumatologia não cuida apenas de dores nas articulações.</h2>
+        <p class="lede">A Reumatologia é uma especialidade médica relacionada à avaliação e ao acompanhamento de doenças que podem afetar articulações, músculos, ossos e outros sistemas do organismo.</p>
+      </div>
+      <div class="connections-grid reveal-stagger">
+        <div class="connection-item"><span class="idx">01</span><h3>Articulações</h3><p>Dor, rigidez, inchaço e limitação podem exigir investigação.</p></div>
+        <div class="connection-item"><span class="idx">02</span><h3>Músculos e tecidos</h3><p>Dores e alterações funcionais podem possuir diferentes causas.</p></div>
+        <div class="connection-item"><span class="idx">03</span><h3>Ossos</h3><p>A saúde óssea pode ser avaliada dentro do histórico e dos fatores individuais.</p></div>
+        <div class="connection-item"><span class="idx">04</span><h3>Sistema imunológico</h3><p>Algumas doenças reumáticas estão relacionadas a alterações autoimunes e inflamatórias.</p></div>
+      </div>
+      <p class="steps-note" style="margin-top:2rem;">Os sintomas podem se sobrepor. O diagnóstico depende de avaliação médica.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       7. DOENÇAS AUTOIMUNES E INFLAMATÓRIAS
+       ============================================================ -->
+  <section class="section bg-neblina condition-block" id="condicoes" aria-labelledby="autoimune-titulo">
+    <div class="container">
+      <div class="condition-layout">
+        <div class="reveal">
+          <p class="eyebrow">Condições acompanhadas</p>
+          <h2 id="autoimune-titulo">Quando o sistema imunológico participa do processo.</h2>
+        </div>
+        <div class="reveal">
+          <p>Algumas doenças reumáticas envolvem inflamação e alterações do sistema imunológico. A avaliação pode considerar sintomas, exames, histórico e evolução ao longo do tempo.</p>
+          <div class="condition-aspects">
+            <span class="aspect-tag">Artrites inflamatórias: [A CONFIRMAR]</span>
+            <span class="aspect-tag">Doenças autoimunes: [A CONFIRMAR]</span>
+            <span class="aspect-tag">Condições sistêmicas: [A CONFIRMAR]</span>
+            <span class="aspect-tag">Inflamações articulares: [A CONFIRMAR]</span>
+          </div>
+          <p class="condition-avoid">Um sintoma isolado não indica, por si só, uma doença autoimune. As condições listadas acima serão publicadas somente após confirmação do médico.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       8. ARTRITE E ARTROSE
+       ============================================================ -->
+  <section class="section bg-branco" aria-labelledby="artrite-titulo">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Esclarecendo termos</p>
+        <h2 id="artrite-titulo">Artrite e artrose não são exatamente a mesma condição.</h2>
+      </div>
+      <div class="compare-grid reveal-stagger">
+        <div class="compare-card">
+          <h3>Artrite</h3>
+          <p>É um termo relacionado à inflamação articular e pode possuir diferentes causas.</p>
+        </div>
+        <div class="compare-card">
+          <h3>Artrose</h3>
+          <p>Está relacionada a alterações da articulação e precisa ser analisada junto aos sintomas, à função e ao histórico.</p>
+        </div>
+      </div>
+      <p style="margin-top:2rem;color:var(--verde-musgo);">Possíveis aspectos avaliados:</p>
+      <div class="condition-aspects">
+        <span class="aspect-tag">Dor</span><span class="aspect-tag">Rigidez</span><span class="aspect-tag">Inchaço</span>
+        <span class="aspect-tag">Movimento</span><span class="aspect-tag">Força</span><span class="aspect-tag">Histórico</span>
+        <span class="aspect-tag">Exames</span><span class="aspect-tag">Atividades</span><span class="aspect-tag">Tratamentos anteriores</span><span class="aspect-tag">Evolução</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       9. DORES NO APARELHO LOCOMOTOR
+       ============================================================ -->
+  <section class="section bg-marfim" aria-labelledby="locomotor-titulo">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Dor e rotina</p>
+        <h2 id="locomotor-titulo">Dor pode afetar muito mais do que uma região do corpo.</h2>
+        <p class="lede">Dores em articulações, músculos ou outras estruturas podem interferir em sono, trabalho, movimento, atividade física e tarefas cotidianas.</p>
+      </div>
+      <div class="region-list reveal-stagger">
+        <span class="region-chip">Mãos</span><span class="region-chip">Punhos</span><span class="region-chip">Cotovelos</span>
+        <span class="region-chip">Ombros</span><span class="region-chip">Coluna</span><span class="region-chip">Quadris</span>
+        <span class="region-chip">Joelhos</span><span class="region-chip">Pés</span><span class="region-chip">Tornozelos</span>
+        <span class="region-chip">Múltiplas regiões</span>
+      </div>
+      <p class="condition-avoid">A localização da dor é uma informação importante, mas não determina sozinha a causa. Estes exemplos são apenas ilustrativos, sem finalidade diagnóstica.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       10. FIBROMIALGIA
+       ============================================================ -->
+  <section class="section bg-branco condition-block" aria-labelledby="fibro-titulo">
+    <div class="container">
+      <div class="condition-layout">
+        <div class="reveal">
+          <p class="eyebrow">Acolhimento e escuta</p>
+          <h2 id="fibro-titulo">Dor persistente merece ser escutada com seriedade.</h2>
+        </div>
+        <div class="reveal">
+          <p>A fibromialgia pode envolver dor difusa, alterações do sono, fadiga e outros sintomas. A avaliação considera o conjunto e também investiga outras possibilidades.</p>
+          <div class="condition-aspects">
+            <span class="aspect-tag">Dor</span><span class="aspect-tag">Sono</span><span class="aspect-tag">Fadiga</span>
+            <span class="aspect-tag">Rotina</span><span class="aspect-tag">Atividade</span><span class="aspect-tag">Saúde emocional</span>
+            <span class="aspect-tag">Medicamentos</span><span class="aspect-tag">Tratamentos anteriores</span>
+            <span class="aspect-tag">Impacto funcional</span><span class="aspect-tag">Acompanhamento multiprofissional</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       11. OSTEOPOROSE E SAÚDE ÓSSEA
+       ============================================================ -->
+  <section class="section bg-bege condition-block" aria-labelledby="osteo-titulo">
+    <div class="container">
+      <div class="condition-layout">
+        <div class="reveal">
+          <p class="eyebrow">Prevenção e cuidado</p>
+          <h2 id="osteo-titulo">A saúde óssea pode precisar de atenção antes de uma fratura.</h2>
+        </div>
+        <div class="reveal">
+          <p>A avaliação pode considerar idade, histórico, medicamentos, condições clínicas, alimentação, atividade física e exames.</p>
+          <div class="condition-aspects">
+            <span class="aspect-tag">Osteoporose</span><span class="aspect-tag">Histórico de fraturas</span><span class="aspect-tag">Densitometria</span>
+            <span class="aspect-tag">Menopausa</span><span class="aspect-tag">Medicamentos</span><span class="aspect-tag">Condições inflamatórias</span>
+            <span class="aspect-tag">Risco de quedas</span><span class="aspect-tag">Saúde muscular</span>
+            <span class="aspect-tag">Histórico familiar</span><span class="aspect-tag">Acompanhamento</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       12. GOTA
+       ============================================================ -->
+  <section class="section bg-branco condition-block" aria-labelledby="gota-titulo">
+    <div class="container">
+      <div class="condition-layout">
+        <div class="reveal">
+          <p class="eyebrow">Além da alimentação</p>
+          <h2 id="gota-titulo">Gota não deve ser resumida apenas à alimentação.</h2>
+        </div>
+        <div class="reveal">
+          <p>A avaliação pode considerar crises, níveis de ácido úrico, medicamentos, função renal, condições metabólicas, alimentação e histórico.</p>
+          <div class="condition-aspects">
+            <span class="aspect-tag">Frequência das crises</span><span class="aspect-tag">Regiões afetadas</span><span class="aspect-tag">Exames</span>
+            <span class="aspect-tag">Medicamentos</span><span class="aspect-tag">Outras condições de saúde</span>
+            <span class="aspect-tag">Histórico familiar</span><span class="aspect-tag">Alimentação</span><span class="aspect-tag">Acompanhamento</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       13. EXAMES EM CONTEXTO
+       ============================================================ -->
+  <section class="section bg-profundo" aria-labelledby="exames-titulo">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Contexto antes de conclusão</p>
+        <h2 id="exames-titulo">Um resultado de exame não deve ser interpretado isoladamente.</h2>
+      </div>
+      <div class="exam-grid reveal-stagger">
+        <div class="exam-item"><span class="idx">Sintomas</span><h3>O que a pessoa percebe</h3><p>E como isso evoluiu ao longo do tempo.</p></div>
+        <div class="exam-item"><span class="idx">Histórico</span><h3>Condições anteriores</h3><p>Medicamentos e tratamentos já realizados.</p></div>
+        <div class="exam-item"><span class="idx">Exame físico</span><h3>Observação clínica</h3><p>Informações observadas durante a avaliação.</p></div>
+        <div class="exam-item"><span class="idx">Laboratório</span><h3>Resultados</h3><p>Podem ajudar a responder perguntas específicas.</p></div>
+        <div class="exam-item"><span class="idx">Imagem</span><h3>Exames de imagem</h3><p>Podem ser considerados quando indicados.</p></div>
+        <div class="exam-item"><span class="idx">Evolução</span><h3>Comparações no tempo</h3><p>Podem contribuir para o acompanhamento.</p></div>
+      </div>
+      <p class="exam-note">Este site não realiza upload de exames, diagnóstico automático, interpretação por inteligência artificial nem recomendação de tratamento.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       14. COMO FUNCIONA A CONSULTA
+       ============================================================ -->
+  <section class="section bg-marfim" id="consulta" aria-labelledby="consulta-titulo">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">A consulta</p>
+        <h2 id="consulta-titulo">Seis conexões organizam o cuidado — sem serem um protocolo fixo.</h2>
+      </div>
+      <div class="steps-list">
+        <div class="step-item reveal"><span class="idx">Conexão 1 — Escuta</span><h3>Compreensão do motivo</h3><p>Compreensão dos sintomas, das dificuldades e do motivo da consulta.</p></div>
+        <div class="step-item reveal"><span class="idx">Conexão 2 — Histórico</span><h3>Trajetória clínica</h3><p>Informações sobre evolução, condições clínicas, medicamentos e tratamentos anteriores.</p></div>
+        <div class="step-item reveal"><span class="idx">Conexão 3 — Avaliação</span><h3>Exame clínico</h3><p>Exame clínico realizado conforme a necessidade.</p></div>
+        <div class="step-item reveal"><span class="idx">Conexão 4 — Exames</span><h3>Investigação</h3><p>Análise de resultados existentes e definição da necessidade de investigação adicional.</p></div>
+        <div class="step-item reveal"><span class="idx">Conexão 5 — Orientação</span><h3>Explicação clara</h3><p>Explicação das informações e das possibilidades de cuidado.</p></div>
+        <div class="step-item reveal"><span class="idx">Conexão 6 — Acompanhamento</span><h3>Continuidade</h3><p>Revisão da evolução e do tratamento quando indicada.</p></div>
+      </div>
+      <p class="steps-note">A estrutura da consulta pode variar conforme cada situação. Nem toda consulta resulta em novos exames ou em diagnóstico imediato.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       15. PROCEDIMENTOS GUIADOS
+       Seção intencionalmente omitida até a confirmação, pelo médico,
+       de quais procedimentos são realizados, técnica utilizada,
+       local, indicações, contraindicações e cuidados. O item
+       "Procedimentos" também fica fora do menu até essa confirmação.
+       Estrutura pronta para publicação — ver README.md.
+
+  <section class="section bg-branco" id="procedimentos">
+    <div class="container">
+      <h2>Procedimentos precisam de indicação, técnica e acompanhamento.</h2>
+      ... para cada procedimento confirmado: objetivo geral, indicações
+      possíveis, forma de orientação, limitações, riscos, cuidados e
+      necessidade de acompanhamento.
+    </div>
+  </section>
+  ============================================================ -->
+
+  <!-- ============================================================
+       16. MANEJO DA DOR
+       ============================================================ -->
+  <section class="section bg-branco" aria-labelledby="manejo-titulo">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Cuidado responsável</p>
+        <h2 id="manejo-titulo">O cuidado da dor pode envolver diferentes estratégias.</h2>
+        <p class="lede">O planejamento pode considerar diagnóstico, medicamentos, movimento, sono, tratamentos anteriores, condições associadas e participação de outros profissionais.</p>
+      </div>
+      <ul class="checklist reveal-stagger">
+        <li>Tratamento da condição de base</li>
+        <li>Orientações</li>
+        <li>Medicamentos, quando indicados</li>
+        <li>Procedimentos, quando indicados</li>
+        <li>Fisioterapia</li>
+        <li>Atividade física orientada</li>
+        <li>Sono</li>
+        <li>Acompanhamento</li>
+        <li>Integração multiprofissional</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       17. ACOMPANHAMENTO CONTÍNUO
+       ============================================================ -->
+  <section class="section bg-branco" aria-labelledby="acompanhamento-titulo">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Continuidade</p>
+        <h2 id="acompanhamento-titulo">Algumas condições reumatológicas precisam de acompanhamento ao longo do tempo.</h2>
+        <p class="lede">O acompanhamento permite revisar sintomas, exames, medicamentos, efeitos percebidos, dificuldades e mudanças na rotina.</p>
+      </div>
+      <ul class="checklist reveal-stagger">
+        <li>Evolução</li><li>Atividade da doença</li><li>Dúvidas</li><li>Segurança</li>
+        <li>Adesão</li><li>Efeitos percebidos</li><li>Mudanças clínicas</li>
+        <li>Prevenção de complicações</li><li>Decisões compartilhadas</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       18. CUIDADO MULTIPROFISSIONAL
+       ============================================================ -->
+  <section class="section bg-neblina" aria-labelledby="multi-titulo">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Rede de cuidado</p>
+        <h2 id="multi-titulo">Diferentes profissionais podem participar do mesmo cuidado.</h2>
+        <p class="lede">Encaminhamentos podem ser considerados conforme a necessidade. Nem todos os pacientes precisarão desses acompanhamentos.</p>
+      </div>
+      <div class="profnet reveal-stagger">
+        <span>Fisioterapeuta</span><span>Terapeuta ocupacional</span><span>Nutricionista</span><span>Psicólogo</span>
+        <span>Ortopedista</span><span>Endocrinologista</span><span>Médico da dor</span><span>Educador físico</span><span>Outros profissionais</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       19. PRIMEIRA CONSULTA
+       ============================================================ -->
+  <section class="section bg-marfim" aria-labelledby="primeira-titulo">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Antes de vir</p>
+        <h2 id="primeira-titulo">O que pode ser útil levar?</h2>
+      </div>
+      <ul class="checklist reveal-stagger">
+        <li>Documento de identificação</li><li>Exames laboratoriais anteriores</li><li>Exames de imagem</li>
+        <li>Laudos</li><li>Lista de medicamentos</li><li>Lista de suplementos</li>
+        <li>Informações sobre tratamentos</li><li>Relatórios de outros profissionais</li>
+        <li>Histórico de cirurgias</li><li>Anotações sobre sintomas</li><li>Dúvidas</li>
+        <li>Carteirinha do plano, quando aplicável</li>
+      </ul>
+      <p class="steps-note">Confirme com a clínica quais documentos serão necessários. Não é possível enviar exames por este site.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       20. CLÍNICA LA VITA E BELLA
+       ============================================================ -->
+  <section class="section bg-branco" id="clinica" aria-labelledby="clinica-titulo">
+    <div class="container">
+      <div class="clinic-layout">
+        <div class="photo-cluster reveal">
+          <div class="ph"><span class="ph-label">Fachada<br /><em>(foto real a inserir)</em></span></div>
+          <div class="ph"><span class="ph-label">Recepção<br /><em>(foto real a inserir)</em></span></div>
+          <div class="ph"><span class="ph-label">Consultório<br /><em>(foto real a inserir)</em></span></div>
+          <div class="ph"><span class="ph-label">Sala de espera<br /><em>(foto real a inserir)</em></span></div>
+        </div>
+        <div class="clinic-info reveal">
+          <p class="eyebrow">Onde o cuidado acontece</p>
+          <h2 id="clinica-titulo">Atendimento na Clínica La Vita e Bella.</h2>
+          <p class="clinic-address">
+            <strong>Clínica La Vita e Bella</strong><br />
+            Rua Nossa Senhora Auxiliadora, 431 B<br />
+            Bairro São João, Canas – SP<br />
+            Telefone: <span data-phone-display></span>
+          </p>
+          <ul class="clinic-list">
+            <li>Acessibilidade: [A CONFIRMAR]</li>
+            <li>Estacionamento: [A CONFIRMAR]</li>
+            <li>Banheiro acessível: [A CONFIRMAR]</li>
+          </ul>
+          <div class="btn-row" style="margin-top:1.75rem;">
+            <a class="btn btn-primary" data-wa="" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+            <a class="btn btn-secondary" data-route href="#" target="_blank" rel="noopener">Traçar rota</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       21. CONTEÚDO EDUCATIVO
+       ============================================================ -->
+  <section class="section bg-marfim" aria-labelledby="conteudo-titulo">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Para compreender melhor</p>
+        <h2 id="conteudo-titulo">Conexões para compreender melhor a saúde.</h2>
+        <p class="lede">Conteúdos escritos ou revisados pelo Dr. João Lucas Aquino Rangel. Publicados progressivamente.</p>
+      </div>
+      <div class="reading-list reveal">
+        <div class="reading-item"><span class="idx">01</span><h3>Quando procurar um reumatologista</h3><span class="status">Em preparação</span></div>
+        <div class="reading-item"><span class="idx">02</span><h3>Artrite e artrose são iguais?</h3><span class="status">Em preparação</span></div>
+        <div class="reading-item"><span class="idx">03</span><h3>Dor articular precisa de investigação?</h3><span class="status">Em preparação</span></div>
+        <div class="reading-item"><span class="idx">04</span><h3>O que é uma doença autoimune</h3><span class="status">Em preparação</span></div>
+        <div class="reading-item"><span class="idx">05</span><h3>Como funciona uma consulta reumatológica</h3><span class="status">Em preparação</span></div>
+        <div class="reading-item"><span class="idx">06</span><h3>Fibromialgia e sintomas</h3><span class="status">Em preparação</span></div>
+        <div class="reading-item"><span class="idx">07</span><h3>Osteoporose e saúde óssea</h3><span class="status">Em preparação</span></div>
+        <div class="reading-item"><span class="idx">08</span><h3>Gota além da alimentação</h3><span class="status">Em preparação</span></div>
+        <div class="reading-item"><span class="idx">09</span><h3>Exames precisam de contexto</h3><span class="status">Em preparação</span></div>
+        <div class="reading-item"><span class="idx">10</span><h3>Movimento e doenças reumáticas</h3><span class="status">Em preparação</span></div>
+      </div>
+      <p class="reading-note">Nenhum conteúdo copiado de terceiros. Textos publicados somente após revisão médica.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       22. AVALIAÇÕES
+       ============================================================ -->
+  <section class="section bg-branco" aria-labelledby="avaliacoes-titulo">
+    <div class="container center-text">
+      <div class="section-head reveal mx-auto" style="text-align:center;">
+        <p class="eyebrow">Confiança</p>
+        <h2 id="avaliacoes-titulo">Experiências compartilhadas por pacientes.</h2>
+      </div>
+      <div class="reviews-empty reveal">
+        <p class="eyebrow" style="justify-content:center;">Em breve</p>
+        <p>Ainda não há avaliações publicadas neste espaço. Cada avaliação futura apresentará texto real, nome autorizado, origem e data — nunca depoimentos fictícios.</p>
+        <p style="margin-top:1rem;"><a href="https://www.google.com/search?q=Cl%C3%ADnica+La+Vita+e+Bella+Canas" target="_blank" rel="noopener">Avaliações publicadas no Google →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       23. LOCALIZAÇÃO
+       ============================================================ -->
+  <section class="section bg-marfim" id="localizacao" aria-labelledby="local-titulo">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Canas, SP</p>
+        <h2 id="local-titulo">Consulta em Canas.</h2>
+      </div>
+      <div class="location-layout">
+        <div class="map-frame reveal">
+          <iframe data-map-embed title="Mapa — Clínica La Vita e Bella, Canas SP" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="reveal">
+          <div class="location-card">
+            <h3>Dr. João Lucas Aquino Rangel</h3>
+            <p class="clinic-address">
+              Clínica La Vita e Bella<br />
+              Rua Nossa Senhora Auxiliadora, 431 B<br />
+              Bairro São João, Canas – SP
+            </p>
+            <div class="copy-row">
+              <span data-phone-display></span>
+              <button type="button" data-copy="phone"><svg width="15" height="15" aria-hidden="true"><use href="#i-copy"/></svg>Copiar telefone</button>
+            </div>
+            <div class="copy-row">
+              <span data-address-display style="max-width:60%;"></span>
+              <button type="button" data-copy="address"><svg width="15" height="15" aria-hidden="true"><use href="#i-copy"/></svg>Copiar endereço</button>
+            </div>
+            <p class="text-muted" style="margin-top:1rem;font-size:.88rem;" data-field="hoursShort"></p>
+          </div>
+          <div class="location-actions">
+            <a class="btn btn-primary" data-route href="#" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-pin"/></svg>Traçar rota</a>
+            <a class="btn btn-whatsapp" data-wa="" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-whatsapp"/></svg>Falar pelo WhatsApp</a>
+            <a class="btn btn-secondary" data-tel href="tel:"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>Ligar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       24. PERGUNTAS FREQUENTES
+       ============================================================ -->
+  <section class="section bg-branco" id="faq" aria-labelledby="faq-titulo">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Dúvidas comuns</p>
+        <h2 id="faq-titulo">Perguntas frequentes.</h2>
+      </div>
+
+      <div class="faq-groups">
+        <div class="faq-group reveal">
+          <h3>Primeira consulta</h3>
+          <details class="faq-item"><summary><span class="node"></span>Como funciona a primeira consulta?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">A consulta reúne escuta, histórico, avaliação clínica, análise de exames e orientação, podendo variar conforme cada situação.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>O que devo levar?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Documento de identificação, exames anteriores, lista de medicamentos e dúvidas que queira esclarecer. Confirme detalhes com a clínica.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>Posso levar exames anteriores?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Sim. Exames e laudos anteriores ajudam a compor o histórico. Não é possível enviá-los por este site.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>É necessário encaminhamento?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Entre em contato com a Clínica La Vita e Bella para receber informações atualizadas.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>Um acompanhante pode participar?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Entre em contato com a Clínica La Vita e Bella para receber informações atualizadas.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>Quanto tempo dura a consulta?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Entre em contato com a Clínica La Vita e Bella para receber informações atualizadas.</div></details>
+        </div>
+
+        <div class="faq-group reveal">
+          <h3>Reumatologia</h3>
+          <details class="faq-item"><summary><span class="node"></span>Quando devo procurar um reumatologista?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Dor, rigidez, inchaço articular, exames alterados ou dúvidas sobre uma condição reumática já diagnosticada são motivos frequentes de procura.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>O reumatologista atende apenas artrite?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Não. A Reumatologia envolve também doenças autoimunes, inflamatórias, saúde óssea e outras condições do aparelho locomotor.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>Quais condições são acompanhadas?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">As condições efetivamente acompanhadas serão detalhadas após confirmação do médico. Consulte as seções de Condições neste site.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>O atendimento é somente para adultos?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Sim, o atendimento informado é voltado para adultos.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>Toda dor articular é doença reumática?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Não. A dor articular pode ter diferentes causas, e a avaliação médica é o que ajuda a compreender cada situação.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>Um exame alterado confirma uma doença?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Não isoladamente. O resultado é interpretado dentro do contexto clínico completo.</div></details>
+        </div>
+
+        <div class="faq-group reveal">
+          <h3>Tratamento</h3>
+          <details class="faq-item"><summary><span class="node"></span>Toda consulta resulta em medicamento?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Não. A conduta depende da avaliação de cada situação.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>Como funciona o acompanhamento?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">O acompanhamento revisa sintomas, exames, medicamentos e a evolução ao longo do tempo, quando indicado.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>Posso revisar um tratamento já iniciado?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Sim, é possível agendar uma consulta para revisão de tratamento.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>O médico realiza procedimentos?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Entre em contato com a Clínica La Vita e Bella para receber informações atualizadas.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>Como funcionam os procedimentos guiados?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Essa informação será publicada assim que confirmada. Entre em contato para detalhes atualizados.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>Existe tratamento para dor?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">O manejo da dor pode envolver diferentes estratégias, definidas conforme a avaliação individual.</div></details>
+        </div>
+
+        <div class="faq-group reveal">
+          <h3>Agendamento</h3>
+          <details class="faq-item"><summary><span class="node"></span>Quais são os horários?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer" data-field="hoursShort"></div></details>
+          <details class="faq-item"><summary><span class="node"></span>Existe telemedicina?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Entre em contato com a Clínica La Vita e Bella para receber informações atualizadas.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>O atendimento é particular?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Entre em contato com a Clínica La Vita e Bella para receber informações atualizadas.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>Aceita convênios?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Entre em contato com a Clínica La Vita e Bella para receber informações atualizadas.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>É possível solicitar reembolso?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Entre em contato com a Clínica La Vita e Bella para receber informações atualizadas.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>Quais formas de pagamento são aceitas?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Entre em contato com a Clínica La Vita e Bella para receber informações atualizadas.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>Como remarcar?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Entre em contato com a Clínica La Vita e Bella pelo WhatsApp para remarcar sua consulta.</div></details>
+          <details class="faq-item"><summary><span class="node"></span>Onde fica a clínica?<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><div class="faq-answer">Rua Nossa Senhora Auxiliadora, 431 B — Bairro São João, Canas – SP.</div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       25. FORMULÁRIO
+       ============================================================ -->
+  <section class="section bg-marfim" id="agendar" aria-labelledby="form-titulo">
+    <div class="container">
+      <div class="form-layout">
+        <div class="reveal">
+          <p class="eyebrow">Agendar</p>
+          <h2 id="form-titulo">Solicite informações ou agende sua consulta.</h2>
+          <p class="lede" style="margin-top:1rem;">Preencha os dados abaixo. Ao enviar, seus dados são organizados em uma mensagem para o WhatsApp da clínica — você confirma o envio por lá.</p>
+          <div class="form-notices">
+            <p class="form-notice">Não envie exames ou informações médicas sensíveis por este formulário.</p>
+            <p class="form-notice">Este canal não deve ser utilizado em situações de emergência. Em caso de urgência, procure um serviço de pronto atendimento.</p>
+          </div>
+        </div>
+
+        <form class="form-card reveal" id="formulario-contato" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-nome">Nome *</label>
+              <input id="f-nome" name="nome" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="f-whatsapp">WhatsApp *</label>
+              <input id="f-whatsapp" name="whatsapp" type="tel" autocomplete="tel" required />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="f-motivo">Motivo geral *</label>
+              <select id="f-motivo" name="motivo" required>
+                <option value="">Selecione</option>
+                <option>Primeira consulta</option>
+                <option>Dor articular</option>
+                <option>Rigidez</option>
+                <option>Artrite ou artrose</option>
+                <option>Fibromialgia</option>
+                <option>Osteoporose</option>
+                <option>Gota</option>
+                <option>Doença autoimune</option>
+                <option>Revisão de tratamento</option>
+                <option>Segunda avaliação</option>
+                <option>Outro assunto</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-modalidade">Modalidade</label>
+              <select id="f-modalidade" name="modalidade">
+                <option value="">Selecione</option>
+                <option>Consulta presencial</option>
+                <option>Retorno</option>
+                <option>Informações sobre atendimento</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-periodo">Melhor período para contato</label>
+            <select id="f-periodo" name="periodo">
+              <option value="">Sem preferência</option>
+              <option>Manhã</option>
+              <option>Tarde</option>
+              <option>Fim de tarde</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-mensagem">Mensagem breve</label>
+            <textarea id="f-mensagem" name="mensagem" maxlength="400" placeholder="Opcional — evite descrever sintomas detalhados ou enviar dados sensíveis."></textarea>
+          </div>
+
+          <div class="field honeypot" aria-hidden="true">
+            <label for="f-empresa">Não preencher</label>
+            <input id="f-empresa" name="empresa" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" name="consentimento" required />
+            <span>Li e concordo com a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>. *</span>
+          </label>
+
+          <div class="btn-row" style="margin-top:1.5rem;">
+            <button type="submit" class="btn btn-primary">Enviar pelo WhatsApp</button>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       26. CHAMADA FINAL
+       ============================================================ -->
+  <section class="section bg-profundo final-cta" aria-labelledby="final-titulo">
+    <div class="dot-field" data-network-decor aria-hidden="true"></div>
+    <div class="container final-cta-inner reveal">
+      <p class="eyebrow">Sinais em conexão</p>
+      <h2 id="final-titulo">Organizar os sinais pode ser o primeiro passo para compreender o que está acontecendo.</h2>
+      <p>Entre em contato para conhecer o atendimento do Dr. João Lucas Aquino Rangel e consultar os horários disponíveis na Clínica La Vita e Bella, em Canas.</p>
+      <div class="btn-row" style="justify-content:center;">
+        <a class="btn btn-whatsapp" data-wa="" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar pelo WhatsApp</a>
+        <a class="btn btn-ghost-light" href="#consulta">Conhecer a consulta</a>
+        <a class="btn btn-ghost-light" data-route href="#" target="_blank" rel="noopener">Traçar rota</a>
+      </div>
+      <p class="final-phone" data-phone-display></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     RODAPÉ
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="10" cy="12" r="3" fill="var(--verde-salvia)"/><circle cx="30" cy="10" r="2.4" fill="var(--verde-neblina)"/>
+            <circle cx="28" cy="29" r="3.2" fill="var(--white-quente)"/><circle cx="9" cy="28" r="2.2" fill="var(--verde-neblina)"/>
+            <path d="M10 12L28 29M10 12L30 10M10 12L9 28M28 29L30 10" stroke="rgba(255,252,247,.4)" stroke-width="1.2"/>
+          </svg>
+          Dr. João Lucas Aquino Rangel
+        </div>
+        <p style="font-size:.9rem;max-width:32ch;">Médico reumatologista · CRM: <span data-field="crm"></span> · RQE: <span data-field="rqe"></span><br />Atendimento para adultos.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Clínica La Vita e Bella</h4>
+        <ul>
+          <li><span data-address-display></span></li>
+          <li><a data-tel href="tel:" data-phone-display></a></li>
+          <li><a data-wa="" target="_blank" rel="noopener">Falar pelo WhatsApp</a></li>
+          <li><a data-route href="#" target="_blank" rel="noopener">Ver no Google Maps</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="privacidade.html">Política de Privacidade</a></li>
+          <li><a href="cookies.html">Política de Cookies</a></li>
+          <li><a href="termos.html">Termos de Uso</a></li>
+          <li><a href="#faq">Perguntas frequentes</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p>Este site possui caráter informativo e não substitui uma consulta médica. Diagnósticos, exames, medicamentos, procedimentos e tratamentos dependem de avaliação individualizada.</p>
+      <p>Não interrompa ou altere medicamentos sem orientação do profissional responsável.</p>
+      <p>Em situações intensas, súbitas ou que necessitem de atendimento imediato, procure um serviço de urgência ou emergência apropriado.</p>
+      <div class="footer-bottom">
+        <span>© <span id="ano-atual"></span> Dr. João Lucas Aquino Rangel. Todos os direitos reservados.</span>
+        <span>Desenvolvimento: [CRÉDITO A CONFIRMAR]</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     BARRA MOBILE
+     ============================================================ -->
+<nav class="mobile-bar" aria-label="Ações rápidas">
+  <a data-wa="" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+  <a data-tel href="tel:"><svg aria-hidden="true"><use href="#i-phone"/></svg>Ligar</a>
+  <a data-route href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Rota</a>
+</nav>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<div class="cookie-banner" role="dialog" aria-label="Aviso de cookies">
+  <p>Usamos apenas cookies essenciais ao funcionamento do site. Nenhum dado clínico é coletado ou armazenado.</p>
+  <div class="btn-row">
+    <button class="btn btn-primary btn-sm" data-cookie-choice="aceito">Entendi</button>
+    <a class="btn btn-secondary btn-sm" href="cookies.html">Saiba mais</a>
+  </div>
+</div>
+
+<script src="js/network.js"></script>
+<script src="js/main.js"></script>
+<script>document.getElementById("ano-atual").textContent = new Date().getFullYear();</script>
 </body>
 </html>

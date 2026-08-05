@@ -1,77 +1,129 @@
-# A&M Vision — Site Institucional
+# Dr. João Lucas Aquino Rangel — Reumatologia
 
-Site institucional premium, responsivo e otimizado, construído com **HTML5 + Tailwind CSS + JavaScript puro + GSAP**.
+Site institucional autoral do Dr. João Lucas Aquino Rangel, médico
+reumatologista com atendimento para adultos na Clínica La Vita e Bella,
+em Canas – SP.
+
+Conceito criativo: **"Sinais em Conexão"** — a ideia de que diferentes
+sinais (dor, rigidez, exames, histórico, sono, movimento...) se conectam
+para formar uma visão mais organizada de cada situação clínica. O layout
+usa pontos, linhas e conexões finas em vez do formato tradicional de
+site hospitalar.
+
+Site 100% estático — **HTML5 + CSS puro + JavaScript puro**, sem build,
+sem frameworks e sem dependências externas além das fontes do Google
+Fonts. Isso garante alto desempenho, simplicidade de hospedagem e
+facilidade de manutenção por quem não é desenvolvedor.
 
 ## Estrutura de arquivos
 
 ```
-amvision/
-├── index.html          → estrutura e conteúdo (SEO, Open Graph, favicon)
+├── index.html            → todas as seções do site (conteúdo + SEO)
+├── privacidade.html       → Política de Privacidade
+├── cookies.html           → Política de Cookies
+├── termos.html            → Termos de Uso
+├── robots.txt
+├── sitemap.xml
 ├── css/
-│   └── style.css       → identidade visual, componentes e animações
+│   └── style.css          → identidade visual, componentes, animações
 ├── js/
-│   └── main.js         → interações, GSAP, filtros, contadores, WhatsApp
+│   ├── network.js         → gera os campos de pontos/linhas conectados
+│   └── main.js             → CONFIG editável + todas as interações
 └── assets/
-    ├── images/         → logo_amvision.jpeg (usada em logo, favicon e OG)
-    ├── videos/         → (opcional) hero.mp4 para vídeo de fundo
-    └── icons/          → (opcional) ícones adicionais
+    └── images/
+        ├── favicon.svg
+        └── compartilhamento.png   → imagem placeholder de Open Graph
 ```
 
-## Como rodar
+## ⚠️ Antes de publicar — checklist obrigatório
 
-Abra `index.html` no navegador. É um site estático — não precisa de build.
-Para desenvolvimento local, sirva a pasta (ex.: `python3 -m http.server`) para
-que os caminhos relativos e as fontes funcionem sem restrições.
+O conteúdo foi escrito de forma responsável, **sem inventar nenhuma
+informação médica, legal ou institucional**. Vários campos estão
+marcados com `[A CONFIRMAR]` e precisam de validação direta do
+Dr. João Lucas antes de o site ir ao ar:
 
-## Personalização rápida
+- [ ] **CRM e RQE em Reumatologia** (`js/main.js` → `CONFIG.crm` / `CONFIG.rqe`,
+      além do JSON-LD em `index.html` e do rodapé)
+- [ ] **CEP** da clínica (`js/main.js` → `CONFIG.cep`)
+- [ ] **E-mail profissional** (`js/main.js` → `CONFIG.email`)
+- [ ] **Horários de atendimento** completos (`js/main.js` → `CONFIG.hoursShort`
+      e FAQ "Quais são os horários?")
+- [ ] **Modalidades**: telemedicina, convênios, reembolso, formas de
+      pagamento, retorno (ver seções "Sobre", FAQ "Agendamento" e rodapé)
+- [ ] **Instagram** e link de agendamento on-line, se existirem
+- [ ] **Link do Google Maps** oficial (hoje o botão "Traçar rota" usa uma
+      busca do Google Maps gerada automaticamente a partir do endereço)
+- [ ] **Formação completa, sociedades médicas, cursos, atuação hospitalar**
+      (seção "Dr. João Lucas Aquino Rangel")
+- [ ] **Condições efetivamente acompanhadas** (seção "Doenças autoimunes
+      e inflamatórias")
+- [ ] **Procedimentos guiados** — a seção inteira foi propositalmente
+      deixada de fora (comentário no `index.html`, procurar por
+      "15. PROCEDIMENTOS GUIADOS") até que o médico confirme quais
+      procedimentos realiza, técnica utilizada, local, indicações,
+      contraindicações e cuidados. O item "Procedimentos" também não
+      aparece no menu até essa confirmação.
+- [ ] **Fotografias reais**: retrato do médico, fachada, recepção,
+      consultório e sala de espera. Hoje esses espaços usam formas
+      orgânicas com a paleta de cores como placeholder — nunca fotos
+      genéricas ou geradas por IA.
+- [ ] **Avaliações de pacientes**: nenhum depoimento foi inventado. A
+      seção está pronta para receber avaliações reais assim que
+      existirem (texto, nome autorizado, origem e data).
+- [ ] Revisão jurídica da Política de Privacidade, Cookies e Termos de Uso
+- [ ] Domínio real (hoje o canonical/sitemap usam
+      `https://www.drjoaolucasrangel.com.br/` como placeholder)
 
-### 1) Número do WhatsApp (obrigatório)
-Abra `js/main.js` e edite o topo do arquivo:
+## Como editar
 
+### 1) Dados de contato, CRM, RQE, horários
+Tudo isso está centralizado no topo de `js/main.js`, no objeto `CONFIG`.
+Qualquer elemento HTML com `data-field="crm"`, `data-wa`, `data-tel`,
+`data-route`, `data-phone-display` ou `data-address-display` é
+preenchido automaticamente a partir desse objeto — não é necessário
+editar o HTML em vários lugares.
+
+### 2) Número de WhatsApp
 ```js
-const CONFIG = {
-  whatsappNumber: "5512988888888", // 55 = Brasil, 12 = DDD, resto = número
-  whatsappMessage: "Olá, A&M Vision! ...",
-};
+whatsappNumber: "5512920006171",
+whatsappBase: "https://wa.me/5512920006171",
 ```
 
-Todos os botões com `data-whatsapp` passam a apontar para o seu número.
+### 3) Mensagens automáticas do seletor "Qual sinal levou você a buscar
+uma avaliação?"
+Ficam no objeto `MOTIVES`, em `js/main.js`. Cada motivo tem um texto
+explicativo (sem diagnóstico) e uma mensagem de WhatsApp pronta.
 
-### 2) Vídeo no Hero (opcional)
-Coloque um arquivo em `assets/videos/hero.mp4` e **descomente** o bloco
-`<video>` no `index.html` (dentro da seção `#inicio`). O fundo animado em
-canvas continua como fallback automático.
+### 4) Novas perguntas no FAQ
+Basta duplicar um bloco `<details class="faq-item">...</details>` em
+`index.html`, dentro do grupo correspondente.
 
-### 3) Portfólio
-Os cards são pôsteres cinematográficos gerados em CSS (sem imagens externas).
-Para usar fotos reais, troque o conteúdo de cada `.poster` por uma `<img>` e
-ajuste o `data-category` (`video`, `drone`, `social`, `web`) para os filtros.
+### 5) Conteúdo educativo
+A lista em "Conexões para compreender melhor a saúde" está marcada como
+"Em preparação". Ao publicar um artigo, troque o `<span class="status">`
+por um link para o texto (sempre escrito ou revisado pelo médico).
 
-### 4) Redes sociais / e-mail
-No rodapé (`index.html`), atualize os links de Instagram e o e-mail
-`contato@amvision.com.br`.
+### 6) Cores e tipografia
+Todos os tokens de cor, tipografia, espaçamento e raio de borda ficam em
+`:root` no topo de `css/style.css`.
 
-### 5) Cores da marca
-Os tokens ficam no `tailwind.config` (dentro do `index.html`) e nas variáveis
-`:root` do `css/style.css`. O realce neon é o degradê indigo → violeta.
+## Como rodar localmente
 
-## Recursos incluídos
+Site estático — basta abrir `index.html` no navegador. Para testar como
+em produção (URLs relativas, fontes, etc.), sirva a pasta:
 
-- Navbar fixa transparente que vira glass ao rolar + menu mobile animado
-- Hero com fundo animado (canvas), timecode, spotlight que segue o cursor
-- Scroll reveals (GSAP ScrollTrigger, com fallback em IntersectionObserver)
-- Contadores animados, botões magnéticos, tilt 3D leve, grão de filme
-- Portfólio com filtros e hover sofisticado
-- Timeline de processo e depoimentos em marquee contínuo
-- Botão voltar ao topo, scroll suave, foco visível, `prefers-reduced-motion`
-- SEO básico, Open Graph, Twitter Card, favicon e HTML semântico
+```bash
+python3 -m http.server 8000
+```
 
-## Observações técnicas
+## Regras de conteúdo seguidas neste projeto
 
-- **Tailwind via Play CDN** e **GSAP via CDN** são carregados no navegador.
-  Para produção com performance máxima, considere gerar um CSS do Tailwind
-  compilado e hospedar as libs localmente.
-- Se as CDNs falharem, o site continua funcional: o conteúdo aparece
-  (fallback) e as animações essenciais são substituídas por versões leves.
-
-© A&M Vision. Todos os direitos reservados.
+- Nenhuma informação médica, procedimento, convênio, valor, horário ou
+  avaliação de paciente foi inventada.
+- Nenhuma promessa de cura, diagnóstico garantido ou ausência de dor.
+- A ferramenta de seleção de motivo **não diagnostica** — apenas
+  organiza a mensagem de contato.
+- Nenhum upload de exame, interpretação por IA ou chatbot clínico.
+- `prefers-reduced-motion` é respeitado em todas as animações.
+- Formulário não solicita dados sensíveis nem substitui atendimento de
+  emergência (avisos fixos no próprio formulário e no rodapé).

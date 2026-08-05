@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#294437" />
+<title>Política de Cookies | Dr. João Lucas Aquino Rangel</title>
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://www.drjoaolucasrangel.com.br/cookies.html" />
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="legal-header">
+  <div class="container">
+    <a class="legal-back" href="index.html">← Voltar ao site</a>
+  </div>
+</header>
+<main id="conteudo" class="section bg-branco" style="padding-block:2.5rem 5rem;">
+  <div class="container">
+    <p class="eyebrow">Institucional</p>
+    <h1 style="margin-top:.6rem;">Política de Cookies</h1>
+    <p class="lede" style="margin-top:1rem;">Última atualização: <span id="data-atual"></span>.</p>
+
+    <div class="prose">
+      <h2>1. O que são cookies</h2>
+      <p>Cookies são pequenos arquivos que sites podem gravar no seu navegador para lembrar preferências ou coletar informações de uso. Este site utiliza esse recurso de forma mínima, conforme descrito abaixo.</p>
+
+      <h2>2. Cookies essenciais</h2>
+      <p>Utilizamos um registro local (localStorage), tecnicamente semelhante a um cookie, apenas para lembrar que você já respondeu ao aviso de cookies exibido na primeira visita. Esse dado fica salvo apenas no seu próprio navegador e não é enviado a nenhum servidor.</p>
+
+      <h2>3. Cookies não essenciais</h2>
+      <p>Por padrão, este site não utiliza cookies de análise de audiência, publicidade ou rastreamento entre sites. Caso, futuramente, sejam adicionadas ferramentas como estatísticas de visitas, um novo consentimento específico será solicitado antes da ativação.</p>
+
+      <h2>4. Como gerenciar cookies</h2>
+      <p>Você pode limpar os dados armazenados pelo site (incluindo o registro do aviso de cookies) diretamente nas configurações de privacidade do seu navegador, na seção referente a dados de sites ou cookies.</p>
+
+      <h2>5. Mais informações</h2>
+      <p>Para entender como tratamos os dados enviados por meio do formulário de contato, consulte a <a href="privacidade.html">Política de Privacidade</a>.</p>
+
+      <p class="prose-note">Este documento é um modelo inicial e deve ser revisado por um responsável jurídico antes da publicação oficial, especialmente caso novas ferramentas de terceiros sejam adicionadas ao site.</p>
+    </div>
+  </div>
+</main>
+<footer class="site-footer" style="padding-block:2rem;">
+  <div class="container footer-bottom" style="margin-top:0;">
+    <span>© <span id="ano-atual"></span> Dr. João Lucas Aquino Rangel.</span>
+    <span><a href="index.html">Página inicial</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de Uso</a></span>
+  </div>
+</footer>
+<script>
+  document.getElementById("ano-atual").textContent = new Date().getFullYear();
+  document.getElementById("data-atual").textContent = new Date().toLocaleDateString("pt-BR", { year: "numeric", month: "long" });
+</script>
+</body>
+</html>
